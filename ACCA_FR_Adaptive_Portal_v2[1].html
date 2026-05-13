@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACCA FR — Adaptive Question Bank v2 | JK Shah Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0D1117; --paper:#F6F5F0; --accent:#1B4F8A; --gold:#C9922A; --red:#C0392B;
+  --green:#1A7A4A; --mid:#5D7A9A; --pale:#E8EDF4; --faint:#F0EDE8;
+  --radius:10px; --mono:'DM Mono',monospace; --serif:'DM Serif Display',serif; --sans:'Outfit',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.5}
+
+/* ─── HEADER ─── */
+.site-header{background:var(--ink);color:#fff;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold)}
+.site-logo{font-family:var(--serif);font-size:18px;letter-spacing:.5px;color:#fff}
+.site-logo span{color:var(--gold)}
+.site-badge{background:rgba(201,146,42,.2);border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 11px;border-radius:20px}
+.header-stats{display:flex;gap:16px;align-items:center}
+.hs{text-align:center;padding:0 12px;border-left:1px solid rgba(255,255,255,.1)}
+.hs-val{font-size:18px;font-weight:800;color:var(--gold);line-height:1}
+.hs-lbl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.45);margin-top:2px}
+.sync-pill{font-size:10px;font-weight:600;letter-spacing:1px;padding:3px 9px;border-radius:12px;display:inline-flex;align-items:center;gap:5px}
+.sync-on{background:rgba(26,122,74,.18);color:#7BD2A4;border:1px solid rgba(26,122,74,.35)}
+.sync-off{background:rgba(192,57,43,.18);color:#F5A89F;border:1px solid rgba(192,57,43,.35)}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* ─── SCREENS ─── */
+.screen{display:none;min-height:calc(100vh - 58px)}
+.screen.active{display:block}
+
+/* ─── IDENTITY (v2 new) ─── */
+.id-wrap{max-width:480px;margin:0 auto;padding:80px 24px 32px;animation:fadeIn .4s ease}
+.id-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);margin-bottom:12px}
+.id-title{font-family:var(--serif);font-size:34px;line-height:1.15;color:var(--ink);margin-bottom:10px}
+.id-title em{color:var(--accent);font-style:normal}
+.id-sub{font-size:14px;color:#6B7280;margin-bottom:26px;line-height:1.7}
+.id-field{margin-bottom:14px}
+.id-field label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6B7280;margin-bottom:6px}
+.id-field input{width:100%;padding:11px 14px;border:1.5px solid #DDD5C8;border-radius:var(--radius);font-size:14px;font-family:var(--sans);background:#fff;transition:.15s}
+.id-field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,79,138,.12)}
+.id-field input.err{border-color:var(--red)}
+.id-privacy{font-size:11px;color:#9CA3AF;margin-top:18px;line-height:1.6;padding:12px 14px;background:#FFF9F0;border:1px dashed #E6D9B8;border-radius:var(--radius)}
+.id-privacy strong{color:var(--ink)}
+.id-actions{margin-top:24px}
+.id-error{font-size:12px;color:var(--red);margin-top:8px;font-weight:600;display:none}
+.id-error.show{display:block}
+
+/* ─── DASHBOARD ─── */
+.dash{max-width:1200px;margin:0 auto;padding:32px 24px}
+.dash-hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;margin-bottom:32px}
+.dash-title{font-family:var(--serif);font-size:38px;line-height:1.15;color:var(--ink)}
+.dash-title em{color:var(--accent);font-style:normal}
+.dash-desc{font-size:14px;color:#4B5563;margin-top:8px;max-width:520px;line-height:1.7}
+.dash-greet{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase}
+.dash-actions{display:flex;flex-direction:column;gap:10px;min-width:220px}
+.btn-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:13px 28px;font-size:15px;font-weight:700;font-family:var(--sans);cursor:pointer;transition:all .15s;text-align:center}
+.btn-primary:hover{background:#163f70;transform:translateY(-1px);box-shadow:0 4px 16px rgba(27,79,138,.3)}
+.btn-secondary{background:var(--faint);color:var(--ink);border:1.5px solid #DDD5C8;border-radius:var(--radius);padding:11px 28px;font-size:14px;font-weight:600;font-family:var(--sans);cursor:pointer;transition:all .15s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* STATS ROW */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stat-card{background:#fff;border-radius:var(--radius);padding:16px 18px;border:1px solid #E8E4DF}
+.stat-card .val{font-size:28px;font-weight:800;color:var(--accent);line-height:1}
+.stat-card .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#6B7280;margin-top:3px}
+.stat-card .sub{font-size:12px;color:#9CA3AF;margin-top:2px}
+
+/* TOPIC GRID */
+.section-title{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:#E8E4DF}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:32px}
+.topic-card{background:#fff;border:1px solid #E8E4DF;border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.topic-card:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(27,79,138,.1);transform:translateY(-1px)}
+.topic-card.has-weakness::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.topic-card.doing-well::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
+.tc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.tc-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
+.tc-tag{background:var(--pale);color:var(--accent);font-family:var(--mono);font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;flex-shrink:0}
+.tc-bar-wrap{height:5px;background:#F0EDE8;border-radius:3px;overflow:hidden;margin-bottom:6px}
+.tc-bar{height:100%;border-radius:3px;transition:width .5s ease}
+.tc-bar.green{background:var(--green)}
+.tc-bar.amber{background:#D97706}
+.tc-bar.red{background:var(--red)}
+.tc-bar.gray{background:#D1D5DB}
+.tc-stats{display:flex;gap:12px;font-size:11px;color:#6B7280}
+.tc-stats strong{color:var(--ink)}
+.tc-flag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:2px 7px;border-radius:10px;margin-top:4px;display:inline-block}
+.flag-weak{background:#FEE2E2;color:var(--red)}
+.flag-good{background:#D1FAE5;color:var(--green)}
+.flag-new{background:#E0E7FF;color:#3730A3}
+.filter-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.filter-chip{padding:5px 14px;border-radius:20px;border:1.5px solid #DDD5C8;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:#4B5563;transition:.15s;font-family:var(--sans)}
+.filter-chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ─── QUIZ SCREEN ─── */
+.quiz-wrap{max-width:820px;margin:0 auto;padding:28px 24px;position:relative}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.quiz-meta{display:flex;align-items:center;gap:14px}
+.qm-topic{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid)}
+.qm-diff{padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.diff-easy{background:#D1FAE5;color:#065F46}
+.diff-med{background:#FEF3C7;color:#92400E}
+.diff-hard{background:#FEE2E2;color:#991B1B}
+.progress-area{display:flex;align-items:center;gap:10px}
+.prog-text{font-size:12px;color:#6B7280;font-weight:600}
+.prog-bar-wrap{width:180px;height:6px;background:#E8E4DF;border-radius:3px;overflow:hidden}
+.prog-bar{height:100%;background:var(--accent);border-radius:3px;transition:width .4s ease}
+.adaptive-badge{font-size:10px;font-weight:700;letter-spacing:1px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;padding:2px 9px;border-radius:12px;display:none}
+.adaptive-badge.show{display:inline}
+
+/* QUESTION PAPER */
+.q-paper{background:#fff;border:1px solid #E8E4DF;border-radius:12px;overflow:hidden;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.q-paper-head{background:var(--ink);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.q-num-badge{font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:500}
+.q-timer{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);font-weight:500}
+.q-body{padding:24px 24px 20px}
+.q-text{font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:22px;font-weight:400}
+.q-text strong{color:var(--accent)}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt-label{display:flex;align-items:flex-start;gap:13px;padding:13px 16px;border:2px solid #E8E4DF;border-radius:var(--radius);cursor:pointer;transition:all .15s;position:relative}
+.opt-label:hover{border-color:var(--accent);background:var(--pale)}
+.opt-label.selected{border-color:var(--accent);background:var(--pale)}
+.opt-label.correct{border-color:var(--green)!important;background:#F0FDF4!important}
+.opt-label.wrong{border-color:var(--red)!important;background:#FEF2F2!important}
+.opt-label.reveal-correct{border-color:var(--green)!important;background:#F0FDF4!important;opacity:.7}
+.opt-radio{width:20px;height:20px;border:2px solid #D1D5DB;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s}
+.opt-label.selected .opt-radio{border-color:var(--accent);background:var(--accent)}
+.opt-label.correct .opt-radio{border-color:var(--green);background:var(--green)}
+.opt-label.wrong .opt-radio{border-color:var(--red);background:var(--red)}
+.opt-radio-inner{width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;transition:.15s}
+.opt-label.selected .opt-radio-inner{opacity:1}
+.opt-label.correct .opt-radio-inner,.opt-label.wrong .opt-radio-inner,.opt-label.reveal-correct .opt-radio-inner{opacity:1}
+.opt-letter{font-family:var(--mono);font-size:12px;font-weight:600;color:#6B7280;width:16px;flex-shrink:0;margin-top:1px}
+.opt-text{font-size:14px;color:var(--ink);line-height:1.55}
+.opt-label input[type=radio]{display:none}
+.opt-icon{margin-left:auto;flex-shrink:0;font-size:16px;margin-top:1px}
+
+/* FEEDBACK BOX */
+.feedback-box{border-radius:var(--radius);padding:16px 18px;margin-bottom:18px;display:none;animation:fadeIn .3s ease}
+.feedback-box.show{display:block}
+.feedback-box.correct-fb{background:#F0FDF4;border:1px solid #6EE7B7}
+.feedback-box.wrong-fb{background:#FEF2F2;border:1px solid #FCA5A5}
+.fb-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fb-icon{font-size:18px}
+.fb-title{font-size:14px;font-weight:800}
+.fb-correct-title{color:var(--green)}
+.fb-wrong-title{color:var(--red)}
+.fb-text{font-size:13px;line-height:1.65;color:#374151}
+.fb-answer{font-family:var(--mono);font-size:12px;font-weight:600;background:rgba(0,0,0,.06);padding:2px 8px;border-radius:4px;margin-top:4px;display:inline-block}
+
+/* ACTION BAR */
+.action-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn-submit{background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:12px 32px;font-size:15px;font-weight:700;font-family:var(--sans);cursor:pointer;transition:.15s;min-width:160px}
+.btn-submit:hover:not(:disabled){background:#163f70;transform:translateY(-1px);box-shadow:0 4px 16px rgba(27,79,138,.3)}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-next{background:var(--ink);color:#fff;border:none;border-radius:var(--radius);padding:12px 32px;font-size:15px;font-weight:700;font-family:var(--sans);cursor:pointer;transition:.15s;display:none}
+.btn-next:hover{background:#1F2937;transform:translateY(-1px)}
+.btn-skip{background:transparent;color:#6B7280;border:1px solid #E8E4DF;border-radius:var(--radius);padding:10px 18px;font-size:13px;font-weight:600;font-family:var(--sans);cursor:pointer;transition:.15s}
+.btn-skip:hover{color:var(--ink);border-color:#9CA3AF}
+.streak-pill{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:#FEF3C7;color:#92400E;padding:5px 12px;border-radius:20px}
+
+/* LIVE SCOREBOARD */
+.live-score{background:#fff;border:1px solid #E8E4DF;border-radius:var(--radius);padding:12px 16px;display:flex;gap:18px;margin-bottom:18px}
+.ls{text-align:center}
+.ls-val{font-size:20px;font-weight:800;line-height:1}
+.ls-lbl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#6B7280;margin-top:2px}
+.ls-sep{width:1px;background:#E8E4DF;align-self:stretch}
+
+/* WEAK TOPIC NOTICE */
+.weak-notice{background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--radius);padding:10px 16px;font-size:12px;font-weight:600;color:#92400E;margin-bottom:14px;display:none;animation:fadeIn .4s ease}
+.weak-notice.show{display:block}
+
+/* ─── CELEBRATION OVERLAY (v2 new) ─── */
+.jump-overlay{position:fixed;inset:0;background:rgba(13,17,23,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200;animation:fadeIn .25s ease}
+.jump-overlay.show{display:flex}
+.jump-card{background:linear-gradient(140deg,#1B4F8A 0%,#0D1117 100%);border:2px solid var(--gold);border-radius:18px;padding:40px 36px;max-width:440px;width:90%;text-align:center;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+.jump-emoji{font-size:54px;margin-bottom:12px;line-height:1}
+.jump-headline{font-family:var(--serif);font-size:28px;color:var(--gold);margin-bottom:8px}
+.jump-sub{font-size:14px;color:rgba(255,255,255,.78);line-height:1.6;margin-bottom:18px}
+.jump-meta{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13px;line-height:1.7}
+.jump-meta strong{color:var(--gold)}
+.jump-prog{font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.5);font-weight:600;text-transform:uppercase}
+
+/* ─── RESULTS SCREEN ─── */
+.results-wrap{max-width:760px;margin:0 auto;padding:32px 24px}
+.results-hero{text-align:center;margin-bottom:32px}
+.results-grade{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;font-family:var(--serif)}
+.grade-a{background:#D1FAE5;color:var(--green);border:3px solid var(--green)}
+.grade-b{background:#DBEAFE;color:var(--accent);border:3px solid var(--accent)}
+.grade-c{background:#FEF3C7;color:#D97706;border:3px solid #D97706}
+.grade-f{background:#FEE2E2;color:var(--red);border:3px solid var(--red)}
+.results-title{font-family:var(--serif);font-size:32px;margin-bottom:6px}
+.results-sub{font-size:14px;color:#6B7280}
+.results-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.rs{background:#fff;border:1px solid #E8E4DF;border-radius:var(--radius);padding:16px;text-align:center}
+.rs-val{font-size:28px;font-weight:800;color:var(--accent)}
+.rs-lbl{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#6B7280;margin-top:2px}
+.topic-breakdown{margin-bottom:24px}
+.tb-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0EDE8}
+.tb-name{font-size:13px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-bar-wrap{width:140px;height:8px;background:#F0EDE8;border-radius:4px;overflow:hidden;flex-shrink:0}
+.tb-bar{height:100%;border-radius:4px}
+.tb-score{font-family:var(--mono);font-size:12px;font-weight:600;color:#374151;min-width:45px;text-align:right;flex-shrink:0}
+.tb-flag{font-size:9px;font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:10px;flex-shrink:0}
+.weak-topics-box{background:#FEF2F2;border:1px solid #FCA5A5;border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+.wtb-title{font-size:13px;font-weight:800;color:var(--red);margin-bottom:8px}
+.wtb-list{display:flex;flex-wrap:wrap;gap:7px}
+.wt-chip{background:#fff;border:1px solid #FCA5A5;color:var(--red);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;cursor:pointer}
+.wt-chip:hover{background:#FEE2E2}
+.results-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes correctPop{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+.q-paper.animate{animation:slideIn .3s ease}
+.correct-pop{animation:correctPop .3s ease}
+
+/* Responsive */
+@media(max-width:640px){
+  .dash-hero{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .results-stats{grid-template-columns:repeat(2,1fr)}
+  .prog-bar-wrap{width:100px}
+  .header-stats .hs{padding:0 6px}
+  .site-header{padding:0 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-logo">JK Shah <span>✦</span> ACCA FR</div>
+  <div class="header-stats" id="header-stats">
+    <div class="hs"><div class="hs-val" id="h-attempted">0</div><div class="hs-lbl">Attempted</div></div>
+    <div class="hs"><div class="hs-val" id="h-accuracy">—</div><div class="hs-lbl">Accuracy</div></div>
+    <div class="hs"><div class="hs-val" id="h-streak">0🔥</div><div class="hs-lbl">Streak</div></div>
+    <span class="sync-pill sync-on" id="sync-pill" title="Analytics sync status"><span class="sync-dot"></span><span id="sync-text">SYNCED</span></span>
+  </div>
+  <div class="site-badge">FR · v2</div>
+</header>
+
+<!-- IDENTITY SCREEN (v2 new) -->
+<div class="screen active" id="screen-identity">
+<div class="id-wrap">
+  <div class="id-eyebrow">JK SHAH CLASSES · ACCA FR</div>
+  <h1 class="id-title">Adaptive Question Bank<br><em>Tell us who you are</em></h1>
+  <p class="id-sub">Quick one-time setup. Your progress is saved on this device and your performance helps us understand which topics students struggle with — so we can teach better.</p>
+
+  <div class="id-field">
+    <label for="id-name">Full name</label>
+    <input type="text" id="id-name" placeholder="Eg. Priya Mehta" autocomplete="name">
+  </div>
+  <div class="id-field">
+    <label for="id-email">Email</label>
+    <input type="email" id="id-email" placeholder="you@example.com" autocomplete="email">
+  </div>
+  <div class="id-field">
+    <label for="id-batch">Batch / Centre (optional)</label>
+    <input type="text" id="id-batch" placeholder="Eg. Mumbai – Andheri – ACCA FR Aug'25">
+  </div>
+
+  <div class="id-error" id="id-error"></div>
+
+  <div class="id-privacy">
+    <strong>What we track:</strong> Question attempted, correct/incorrect, topic, difficulty, time taken. <strong>What we don't:</strong> Passwords, payment info, anything outside this app. Stored securely in JK Shah's Google Sheet.
+  </div>
+
+  <div class="id-actions">
+    <button class="btn-primary" style="width:100%" onclick="submitIdentity()">Continue →</button>
+  </div>
+</div>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div class="screen" id="screen-dash">
+<div class="dash">
+  <div class="dash-hero">
+    <div>
+      <div class="dash-greet" id="dash-greet"></div>
+      <h1 class="dash-title">Financial Reporting<br><em>Adaptive Question Bank</em></h1>
+      <p class="dash-desc">146 questions across 21 ACCA FR topics. The system adapts — when you get <strong>5 in a row right</strong>, it bumps difficulty and switches topic. When you struggle, it drills you with more practice on that topic.</p>
+    </div>
+    <div class="dash-actions">
+      <button class="btn-primary" onclick="startQuiz('adaptive')">🎯 Start Adaptive Quiz</button>
+      <button class="btn-secondary" onclick="startQuiz('topic')">📚 Practice by Topic</button>
+      <button class="btn-secondary" onclick="showResetConfirm()">🔄 Reset Progress</button>
+    </div>
+  </div>
+
+  <div class="stat-row" id="dash-stats"></div>
+
+  <div class="section-title">All Topics — Your Performance</div>
+  <div class="filter-bar">
+    <button class="filter-chip on" onclick="setTopicFilter('all',this)">All Topics</button>
+    <button class="filter-chip" onclick="setTopicFilter('weak',this)">⚠ Needs Work</button>
+    <button class="filter-chip" onclick="setTopicFilter('good',this)">✓ Doing Well</button>
+    <button class="filter-chip" onclick="setTopicFilter('new',this)">✦ Not Started</button>
+  </div>
+  <div class="topic-grid" id="topic-grid"></div>
+</div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="screen" id="screen-quiz">
+<div class="quiz-wrap">
+  <div class="quiz-top">
+    <div class="quiz-meta">
+      <button class="btn-skip" onclick="goToDash()" style="padding:6px 12px;font-size:12px">← Dashboard</button>
+      <span class="qm-topic" id="q-topic-label"></span>
+      <span class="qm-diff" id="q-diff-label"></span>
+      <span class="adaptive-badge" id="adaptive-badge">🎯 ADAPTIVE</span>
+    </div>
+    <div class="progress-area">
+      <span class="prog-text" id="prog-text">Q 0/0</span>
+      <div class="prog-bar-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="live-score">
+    <div class="ls"><div class="ls-val" style="color:var(--green)" id="ls-correct">0</div><div class="ls-lbl">Correct</div></div>
+    <div class="ls-sep"></div>
+    <div class="ls"><div class="ls-val" style="color:var(--red)" id="ls-wrong">0</div><div class="ls-lbl">Incorrect</div></div>
+    <div class="ls-sep"></div>
+    <div class="ls"><div class="ls-val" style="color:var(--accent)" id="ls-acc">—</div><div class="ls-lbl">Accuracy</div></div>
+    <div class="ls-sep"></div>
+    <div class="ls"><div class="ls-val" style="color:var(--gold)" id="ls-streak">0🔥</div><div class="ls-lbl">Streak</div></div>
+  </div>
+
+  <div class="weak-notice" id="weak-notice"></div>
+
+  <div class="q-paper animate" id="q-paper">
+    <div class="q-paper-head">
+      <span class="q-num-badge" id="q-num-badge">Q1</span>
+      <span class="q-timer" id="q-timer">0:00</span>
+    </div>
+    <div class="q-body">
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+
+  <div class="feedback-box" id="feedback-box">
+    <div class="fb-header"><span class="fb-icon" id="fb-icon"></span><span class="fb-title" id="fb-title"></span></div>
+    <div class="fb-text" id="fb-text"></div>
+    <div class="fb-answer" id="fb-answer"></div>
+  </div>
+
+  <div class="action-bar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn-submit" id="btn-submit" onclick="submitAnswer()" disabled>Submit Answer</button>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next Question →</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="streak-pill" id="streak-pill" style="display:none"></span>
+      <button class="btn-skip" id="btn-skip" onclick="skipQuestion()">Skip</button>
+      <button class="btn-skip" onclick="endSession()">End Session</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- JUMP OVERLAY (v2 new — "5 in a row" celebration) -->
+<div class="jump-overlay" id="jump-overlay">
+  <div class="jump-card">
+    <div class="jump-emoji">🚀</div>
+    <div class="jump-headline" id="jump-headline">5 in a Row!</div>
+    <div class="jump-sub" id="jump-sub">You've mastered this level. Bumping difficulty and switching topic.</div>
+    <div class="jump-meta" id="jump-meta"></div>
+    <div class="jump-prog">CONTINUING IN 2 SECONDS…</div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="screen" id="screen-results">
+<div class="results-wrap">
+  <div class="results-hero">
+    <div class="results-grade" id="r-grade"></div>
+    <h2 class="results-title" id="r-title"></h2>
+    <p class="results-sub" id="r-sub"></p>
+  </div>
+  <div class="results-stats" id="r-stats"></div>
+  <div class="section-title">Performance by Topic</div>
+  <div class="topic-breakdown" id="r-breakdown"></div>
+  <div class="weak-topics-box" id="r-weak-box" style="display:none">
+    <div class="wtb-title">⚠ Focus Areas — Keep Practising These Topics</div>
+    <div class="wtb-list" id="r-weak-list"></div>
+  </div>
+  <div class="results-actions">
+    <button class="btn-primary" onclick="startQuiz('adaptive')">🎯 Adaptive Retry</button>
+    <button class="btn-secondary" onclick="goToDash()">Back to Dashboard</button>
+    <button class="btn-secondary" onclick="startQuiz('weak_only')">⚠ Drill Weak Topics</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+//  ACCA FR ADAPTIVE PORTAL v2  ·  JK Shah Classes
+//  Changes from v1:
+//    • Identity capture (name, email, batch) + stable student_id
+//    • "5 in a row correct" → auto-jump to next topic + higher difficulty
+//    • Per-question timer (recorded in seconds)
+//    • Backend analytics — every event POSTed to Google Apps Script
+//    • Offline event queue + auto-retry on next page load
+//    • Session resume after page refresh
+//    • Foolproofed difficulty fallback for topics with single diff
+//    • Foolproofed empty-pool, missing-question, network-failure paths
+// ════════════════════════════════════════════════════════════════
+
+// ─── CONFIG (edit BACKEND_URL after deploying the Apps Script) ───
+const BACKEND_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE"; // see Backend_Analytics.gs
+const SUBJECT     = "ACCA FR";
+const SESSION_LEN = 20;
+const JUMP_AT_STREAK = 5;  // auto-advance after this many in a row
+
+// ─── QBANK (146 questions, 21 topics, diff 1–5) ───
+const QBANK = [{"id": 1, "ch": 3, "topic": "Intangible Assets (IAS 38)", "tag": "IA", "q": "Which of the following CANNOT be recognised as an intangible non-current asset in GHK’s consolidated statement of financial position at 30 September 20X1?", "opts": ["GHK spent $132,000 developing a new type of product. In June 20X1 management worried that it would be too expensive to fund. The finances to complete the project came from a cash injection from a benefactor received in November 20X1.", "GHK purchased a subsidiary during the year. During the fair value exercise, it was found that the subsidiary had a brand name with an estimated value of $50,000, but had not been recognised by the subsidiary as it was internally generated.", "GHK purchased a brand name from a competitor on 1 November 20X0, for $65,000.", "GHK spent $21,000 during the year on the development of a new product, after management concluded it would be viable in November 20X0. The product is being launched on the market on 1 December 20X1 and is expected to be profitable."], "ans": 0, "diff": 2}, {"id": 2, "ch": 3, "topic": "Intangible Assets (IAS 38)", "tag": "IA", "q": "Which of the following could be classified as development expenditure in M’s statement of financial position as at 31 March 20Y0 according to IAS 38 Intangible Assets?", "opts": ["$120,000 spent on developing a prototype and testing a new type of propulsion system. The project needs further work on it as the system is currently not viable.", "A payment of $50,000 to a local university’s engineering faculty to research new environmentally friendly building techniques.", "$35,000 developing an electric bicycle. This is near completion and the product will be launched soon. As this project is first of its kind it is expected to make a loss.", "$65,000 developing a special type of new packaging for a new energy-efficient light bulb. The packaging is expected to reduce M’s distribution costs by $35,000 a year."], "ans": 3, "diff": 2}, {"id": 3, "ch": 3, "topic": "Intangible Assets (IAS 38)", "tag": "IA", "q": "Amco Co carries out research and development. In the year ended 30 June 20X5 Amco Co incurred total costs in relation to project X of $750,000, spending the same amount each month up to 30 April 20X5, when the project was completed. The product produced by the project went on sale from 31 May 20X5. The project had been confirmed as feasible on 1 January 20X5, and the product produced by the project was expected to have a useful life of five years. What is the carrying amount of the development expenditure asset as at 30 June 20X5?", "opts": ["$295,000", "$725,000", "$300,000", "$0"], "ans": 0, "diff": 2}, {"id": 4, "ch": 3, "topic": "Intangible Assets (IAS 38)", "tag": "IA", "q": "Sybil has acquired a subsidiary Basil in the current year. Basil has a brand which has been reliably valued by Sybil at $500,000, and a customer list which Sybil has been unable to value. Which of these describes how Sybil should treat these intangible assets of Basil in their consolidated Financial Statements?", "opts": ["They should be included in goodwill.", "The brand should be capitalised as a separate intangible asset, whereas the customer list should be included within goodwill.", "Both the brand and the customer list should be capitalised as separate intangible assets.", "The customer list should be capitalised as a separate intangible asset, whereas the brand should be included within goodwill."], "ans": 1, "diff": 2}, {"id": 5, "ch": 3, "topic": "Intangible Assets (IAS 38)", "tag": "IA", "q": "Dempsey Co owns a pharmaceutical business with a year-end of 30 September 20X4. Dempsey Co commenced the development stage of a new drug on 1 January 20X4. $40,000 per month was incurred until the project was completed on 30 June 20X4, when the drug went into immediate production. The directors became confident of the project’s success on 1 March 20X4. The drug has an estimated life span of five years and time-apportionment is used by Dempsey where applicable. What amount will Dempsey charge to profit or loss for development costs, including any amortisation, for the year ended 30 September 20X4?", "opts": ["$12,000", "$98,667", "$48,000", "$88,000"], "ans": 3, "diff": 2}, {"id": 6, "ch": 4, "topic": "Impairment (IAS 36)", "tag": "IMP", "q": "A division of an entity has the following balances in its financial statements: $ Goodwill 700,000 Plant 950,000 Building 2,300,000 Intangibles 800,000 Other net assets 430,000 Following a period of losses, the recoverable amount of the division is deemed to be $4 million. A recent valuation of the building showed that the building has a market value of $2.5 million. The other net assets are at their recoverable amount. The entity uses the cost model for valuing building and plant. To the nearest thousand, what is the balance on the building following the impairment review?", "opts": ["$2,300,000", "$2,500,000", "$2,027,000", "$1,776,000"], "ans": 0, "diff": 2}, {"id": 7, "ch": 4, "topic": "Impairment (IAS 36)", "tag": "IMP", "q": "Which of the following is NOT an indicator of impairment?", "opts": ["Advances in the technological environment in which an asset is employed have an adverse impact on its future use.", "An increase in interest rates which increases the discount rate an entity uses.", "The carrying amount of an entity’s net assets is higher than the entity’s number of shares in issue multiplied by its share price.", "The estimated net realisable value of inventory has been reduced due to fire damage although this value is greater than its carrying amount."], "ans": 3, "diff": 2}, {"id": 8, "ch": 4, "topic": "Impairment (IAS 36)", "tag": "IMP", "q": "The carrying amounts of the net assets of Fyngle, a cash generating unit, are: $ Property, plant and equipment 200,000 Allocated goodwill 50,000 Product patent 20,000 Net current assets (inventories, receivables and payables) 30,000 300,000 As a result of adverse publicity, Fyngle has a recoverable amount of only $200,000. What is the carrying amount of Fyngle’s property, plant and equipment after the allocation of the impairment loss?", "opts": ["$154,545", "$170,000", "$160,000", "$133,333"], "ans": 0, "diff": 3}, {"id": 9, "ch": 5, "topic": "NCA Held for Sale (IFRS 5)", "tag": "HFS", "q": "At 1 April 20X4, Tilly owned a property with a carrying amount of $800,000 which had a remaining es mated life of 16 years, and was carried under the cost model. On 1 October 20X4, Tilly decided to sell the property and correctly classiﬁed it as being ‘held-for-sale’.", "opts": ["property agent reported that the property’s fair value less costs to sell at 1 October 20X4 was expected to be $790,500 which had not changed at 31 March 20X5. What should be the carrying amount of the property in Tilly’s statement of ﬁnancial posi on as at 31 March 20X5? A. $775,000", "$790,500", "$765,000", "$750,000"], "ans": 0, "diff": 1}, {"id": 10, "ch": 5, "topic": "NCA Held for Sale (IFRS 5)", "tag": "HFS", "q": "PQ has ceased operations overseas in the current accounting period. This resulted in the closure of a number of small retail outlets. Which of the following costs would be excluded from the loss on discontinued operations?", "opts": ["Loss on the disposal of the retail outlets", "Redundancy costs for overseas staff", "Cost of restructuring head office as a result of closing the overseas operations", "Trading losses of the overseas retail outlets up to the date of closure"], "ans": 2, "diff": 1}, {"id": 11, "ch": 5, "topic": "NCA Held for Sale (IFRS 5)", "tag": "HFS", "q": "On 1 January 20X0 Beech purchased an asset for $500,000, the asset had a useful life of eight years and no residual value. On 1 July 20X3 the asset was classified as held for sale in accordance with IFRS 5 Non-current Assets Held for Sale and Discontinued Operations. On that date the fair value less cost of disposing of the asset were assessed as $254,000. What is the total expense to be recognised in respect of this asset in the statement of profit or loss for the year ended 31 December 20X3?", "opts": ["$31,250", "$56,650", "$58,500", "$62,500"], "ans": 2, "diff": 1}, {"id": 12, "ch": 5, "topic": "NCA Held for Sale (IFRS 5)", "tag": "HFS", "q": "As at 30 September 20X3 Dune’s property in its statement of financial position was: Property at cost (useful life 15 years) $45m Accumulated depreciation $6m On 1 April 20X4, Dune decided to sell the property. The property was immediately marketed by a property agent at its fair value of $42m. The expected costs to sell have been agreed at $1m. In September 20X4, market transactions suggest that the fair value of this type of property has fallen by 10% At 30 September 20X4 the property has not been sold. At what amount should the property be reported in Dune’s statement of financial position as at 30 September 20X4?", "opts": ["$36.0m", "$37.5m", "$36.8m", "$42.0m"], "ans": 2, "diff": 1}, {"id": 13, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which of the following gives the best descrip on of the objec ve of ﬁnancial statements as set out by the Interna onal Accoun ng Standards Board’s (The Board’s) Conceptual Framework for Financial Repor ng?", "opts": ["To provide all informa on about the repor ng en ty that users need.", "To fairly present the ﬁnancial posi on, performance and changes in ﬁnancial posi on of an enterprise.", "To provide informa on about the value of the repor ng en ty to the users.", "To provide ﬁnancial informa on about the repor ng en ty that is useful to users in making decisions rela ng to providing resources to the en ty."], "ans": 3, "diff": 1}, {"id": 14, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which of the following statements rela ng to regulatory frameworks is/are true? True False Accounting standards on their own provide a complete regulatory framework.", "opts": ["regulatory framework is required to ensure that financial reporting meets the needs of primary users. 3. The Interna onal Accoun ng Standards Board’s Conceptual Framework for Financial Repor ng lists two fundamental qualita ve characteris cs of ﬁnancial statements, relevance and faithful representa on. Place the quali es listed alongside the appropriate qualita ve characteristic. Faithful representation Relevance Completeness Predictive value Neutrality 4. The Interna onal Accoun ng Standards Board’s Conceptual Framework for Financial Repor ng iden ﬁes qualita ve characteris cs of ﬁnancial statements. Which TWO of the following characteris cs are NOT fundamental qualita ve characteris cs according to the IASB’s The Conceptual Framework for Financial Reporting? A. Relevance", "Reliability", "Faithful representation", "Comparability"], "ans": 1, "diff": 1}, {"id": 15, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which descrip on deﬁnes informa on that is relevant to users of ﬁnancial information?", "opts": ["Informa on that is free from error, bias and is a faithful representa on of events", "Informa on that has been prudently prepared", "Informa on that is comparable from one period to the next", "Informa on that inﬂuences the decisions of users"], "ans": 3, "diff": 1}, {"id": 16, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Faithful representa on is a fundamental characteris c of useful informa on within the Interna onal Accoun ng Standards Board’s Conceptual Framework for ﬁnancial repor ng. Which of the following treatments applies the principle of faithful representation?", "opts": ["Repor ng a transac on based on its legal status rather than its economic substance.", "Excluding a subsidiary from consolida on because its ac vi es are not compa ble with those of the rest of the group.", "Recording the whole of the net proceeds from the issue of a loan note which is poten ally conver ble to equity shares as a liability.", "Alloca ng part of the sales proceeds of a motor vehicle to interest received even though it was sold with interest-free ﬁnance."], "ans": 3, "diff": 2}, {"id": 17, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "The Interna onal Accoun ng Standards Board’s Conceptual Framework for Financial Repor ng deﬁnes recogni on as the process of incorpora ng within the ﬁnancial statements an item which meets the deﬁni on of an element and sa sﬁes certain criteria. Which of the following elements should be recognised in the ﬁnancial statements of an en ty in the manner described?", "opts": ["As a non-current liability: a provision for possible hurricane damage to property for an en ty located in an area which experiences a high incidence of hurricanes.", "In equity: irredeemable preference shares.", "As a trade receivable: an amount of $10,000 due from a customer which has been sold (factored) to a ﬁnance company with no recourse to the seller.", "In revenue: the whole of the proceeds from the sale of an item of manufactured plant which has to be maintained by the seller for three years as part of the sale agreement."], "ans": 1, "diff": 2}, {"id": 18, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which of the following is NOT included in the Interna onal Accoun ng Standards Board’s (IASB) deﬁni on of an asset in the Conceptual Framework for Financial Repor ng?", "opts": ["The asset is controlled by the entity", "The asset is a present economic resource", "The economic resource can be reliably measured", "The asset exists as a result of past events"], "ans": 2, "diff": 2}, {"id": 19, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which of the following is the underlying assump on iden ﬁed in the IFRS Conceptual Framework for Financial Repor ng?", "opts": ["Neutrality", "Accrual accoun ng", "Relevance", "Going concern"], "ans": 3, "diff": 2}, {"id": 20, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "According to the Conceptual Framework for Financial Repor ng, veriﬁability means that “…diﬀerent knowledgeable and independent observers could reach a consensus of faithful representa on…” Which of the following procedures directly veriﬁes that the relevant balances are faithfully represented?", "opts": ["Conﬁrming the cash balance by conduc ng a physical count of cash", "Conﬁrming the inventory by reviewing the year end list of inventory", "Conﬁrming a revalua on of land by agreeing the revalua on surplus to a minute of the board mee ng where the directors agreed its es mated fair value", "Conﬁrming the carrying amount of receivables by reviewing the year end statements issued to customers at that date"], "ans": 0, "diff": 3}, {"id": 21, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which of the following is NOT included in the Interna onal Accoun ng Standards Board’s deﬁni on of an asset in the Conceptual Framework for Financial Repor ng?", "opts": ["The asset is controlled by the en ty", "The asset is a present economic resource", "The economic resource can be reliably measured", "The asset exists as a result of past events"], "ans": 2, "diff": 3}, {"id": 22, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which of the following is NEVER part of the process of developing a new IFRS Accoun ng Standard?", "opts": ["Issuing a discussion paper that sets out the possible op ons for a new IFRS Accoun ng Standard", "Publishing clariﬁca on of an IFRS Accoun ng Standard where conﬂic ng interpreta ons have developed", "Dra ing an IFRS Accoun ng Standard for public comment", "Analysing the feedback received on a discussion paper"], "ans": 1, "diff": 3}, {"id": 23, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which body develops IFRS Accoun ng Standards?", "opts": ["Interna onal Accoun ng Standards Board (IASB)", "Interna onal Financial Repor ng Standards Founda on", "Interna onal Financial Repor ng Standards Interpreta ons Commi ee", "Interna onal Financial Repor ng Standards Advisory Council"], "ans": 0, "diff": 3}, {"id": 24, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "According to the Interna onal Accoun ng Standards Board, in whose interests are IFRS Accoun ng Standards issued?", "opts": ["Company directors", "The public", "Company auditors", "The government"], "ans": 1, "diff": 3}, {"id": 25, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "In accordance with IFRS S1 General Requirements for Disclosure of Sustainability-related Financial Informa on, in which core content sec on should an en ty disclose the processes used to iden fy, assess, priori se and monitor sustainability-related opportuni es?", "opts": ["Governance", "Metrics and targets", "Risk management", "Strategy"], "ans": 2, "diff": 3}, {"id": 26, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "In accordance with IFRS S1 General Requirements for Disclosure of Sustainability-related Financial Informa on, in which core content sec on should an en ty disclose the resilience of its business model to sustainability-related risks?", "opts": ["Governance", "Metrics and targets", "Risk management", "Strategy"], "ans": 3, "diff": 3}, {"id": 27, "ch": 6, "topic": "Regulatory Framework & Conceptual Framework", "tag": "REG", "q": "Which of the following is NOT one of the core content sec ons required by IFRS S1 General Requirements for Disclosure of Sustainability-related Financial Informa on?", "opts": ["Judgements and es mates", "Metrics and targets", "Risk management", "Strategy"], "ans": 0, "diff": 3}, {"id": 28, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "According to IAS 8 Accoun ng Policies, Changes in Accoun ng Es mates and Errors, how should a material error in the previous ﬁnancial repor ng period be accounted for in the current period?", "opts": ["By making an adjustment in the ﬁnancial statements of the current period through the statement of proﬁt or loss, and disclosing the nature of the error in a note.", "By making an adjustment in the ﬁnancial statements of the current period as a movement on reserves, and disclosing the nature of the error in a note.", "By resta ng the compara ve amounts for the previous period at their correct value, and disclosing the nature of the error in a note.", "By resta ng the compara ve amounts for the previous period at their correct value, but without the requirement for a disclosure of the nature of the error in a note."], "ans": 2, "diff": 2}, {"id": 29, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "Which of the following statements regarding IFRS 13 Fair Value Measurement is not true?", "opts": ["Level 1 inputs are likely to be used without adjustment.", "Level 3 inputs are based on the best informa on available to market par cipants and are therefore regarded as providing the most reliable evidence of fair value.", "Level 2 inputs may include quoted prices for similar (but not iden cal) assets and liabili es in ac ve markets.", "Level 1 inputs comprise quoted prices in ac ve markets for iden cal assets and liabili es at the repor ng date."], "ans": 1, "diff": 2}, {"id": 30, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "Which of these changes would be classiﬁed as ‘a change in accoun ng policy’ as determined by IAS 8 Accoun ng Policies, Changes in Accoun ng Es mates and Errors?", "opts": ["Increased the allowance for irrecoverable receivables from 5% to 10% of outstanding debts", "Changed the method of valuing inventory from FIFO to average cost", "Changed the deprecia on of plant and equipment from straight line deprecia on to reducing balance deprecia on", "Changed the useful life of motor vehicles from six years to four years"], "ans": 1, "diff": 2}, {"id": 31, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "To which of the following items does IAS 41 Agriculture apply? (i) A change in fair value of a herd of animals rela ng to the unit price of the animals. (ii) Logs held in a wood yard. (iii) Farm land which is used for growing vegetables. (iv) The cost of developing a new type of crop seed which is resistant to tropical diseases.", "opts": ["All four", "(i) only", "(i) and (ii) only", "(ii) and (iii) only"], "ans": 1, "diff": 2}, {"id": 32, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "According to IAS 8 Basis of Preparation of Financial Statements, which of the following is a change in accounting policy that requires retrospective application?", "opts": ["The depreciation of the production facility has been reclassified from general and administrative expenses to cost of sales in the current and future years", "The depreciation method of vehicles was changed from straight line depreciation to reducing balance", "The provision for warranty claims was changed from 10% of sales revenue to 5%", "Based on information that became available in the current period a provision was made for an injury compensation claim relating to an incident in a previous year"], "ans": 0, "diff": 3}, {"id": 33, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "Which of the following is a change of accounting policy according to IAS 8 Basis of Preparation of Financial Statements?", "opts": ["Classifying commission earned as revenue in the statement of profit or loss, having previously classified it as other operating income", "Switching to purchasing plant using leases from a previous policy of purchasing plant for cash", "Changing the amount of a subsidiary’s inventory in line with the group policy for the measurement of inventory in the consolidated financial statements", "Revising the remaining useful life of a depreciable asset"], "ans": 0, "diff": 3}, {"id": 34, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "XYZ Farm purchased 100 turkeys for $10,000 on 17 November 20X1. At the year-end, 31 December 20X1, the estimated sales price of the 100 turkeys was measured at $10,500. The following costs are expected to be incurred in respect to the sale of the turkeys: $ Transportation cost 700 Interest expense 300 Income taxes related to this sale 1,000 What amount should be recognised for the biological assets in XYZ’s statement of financial position as at 31 December 20X1?", "opts": ["$8,500", "$9,800", "$10,000", "$10,500"], "ans": 1, "diff": 4}, {"id": 35, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "On 30 September 20X4, Razor’s closing inventory was counted and measured at its cost of $1,000,000. Some items of inventory which had cost $210,000 had been damaged in a flood (on 15 September 20X4) and are not expected to achieve their normal selling price which is calculated to achieve a gross profit margin of 30%. The sale of these goods will be handled by an agent who sells them at 80% of the normal selling price and charges Razor a commission of 25%. At what amount will the closing inventory of Razor be reported in its statement of financial position as at 30 September 20X4?", "opts": ["$1,000,000", "$790,000", "$180,000", "$970,000"], "ans": 3, "diff": 4}, {"id": 36, "ch": 8, "topic": "Other Standards", "tag": "STD", "q": "At 31 December 20X4, Litch Co had in inventory, 100 items of work in progress which had cost $14,900 to produce. It estimated that the work in progress would cost $13 per unit to complete, and that each unit would then sell for $166. Direct selling costs are estimated at 2% of revenue. In accordance with IAS 2 Inventories, what is the correct carrying amount of Litch Co’s work in progress inventory as at 31 December 20X4?", "opts": ["$14,900", "$16,268", "$16,200", "$14,968"], "ans": 0, "diff": 4}, {"id": 37, "ch": 9, "topic": "Foreign Currency (IAS 21)", "tag": "FC", "q": "IAS 21 The Eﬀects of Changes in Foreign Exchange Rates deﬁnes the term ‘func onal currency’. Which of the following is the correct deﬁni on of ‘func onal currency’?", "opts": ["The currency in which the ﬁnancial statements are presented", "The currency of the country where the repor ng en ty is located", "The currency that mainly inﬂuences sales prices and opera ng costs", "The currency of the primary economic environment in which an en ty operates"], "ans": 3, "diff": 3}, {"id": 38, "ch": 9, "topic": "Foreign Currency (IAS 21)", "tag": "FC", "q": "Sunshine is an en ty with a repor ng date of 31 December 20X1 and a func onal currency of dollars ($). On 30 June 20X1, it purchased land from overseas at a cost of 30 million dinars. The land is an item of property, plant and equipment and is measured using the cost model. Exchange rates are as follows: Dinars: $1 As at 30 June 20X1 3.0 As at 31 December 20X1 2.0 Average rate for year-ended 31 December 20X1 2.5 The fair value of the land at 31 December 20X1 was 32 million dinars. What is the carrying amount of the land as at 31 December 20X1?", "opts": ["$10 million", "$15 million", "$12 million", "$16 million"], "ans": 0, "diff": 3}, {"id": 39, "ch": 9, "topic": "Foreign Currency (IAS 21)", "tag": "FC", "q": "In rela on to IAS 21 The Eﬀects of Changes in Foreign Exchange Rates, which of the following statements are true? i) Exchange gains and losses arising on the retransla on of monetary items are recognised in other comprehensive income in the period. ii) Non-monetary items measured at historical cost in a foreign currency are not retranslated at the repor ng date. iii) An intangible asset is a non-monetary item.", "opts": ["All of the above", "(ii) and (iii) only", "(i) and (iii) only", "(i) and (ii) only"], "ans": 1, "diff": 3}, {"id": 40, "ch": 9, "topic": "Foreign Currency (IAS 21)", "tag": "FC", "q": "The func onal currency of Fargone is currently the Krown. Fargone has grown substan ally and for the last two years ending 31 December 20X6 has exported most of its goods, with a large growth in dollar sales. More than 90% of its trade is now denominated in dollars. In accordance with IAS 21 The Eﬀects of Changes in Foreign Exchange Rates, which of the following is correct in rela on to the func onal currency of Fargone as at 31 December 20X6?", "opts": ["It should be changed to the dollar if underlying business condi ons have changed", "It should be changed, retrospec vely, to the dollar as at 1 January 20X5", "It remains the Krown because a func onal currency does not change", "It remains the Krown but the presenta on currency should be the dollar"], "ans": 0, "diff": 3}, {"id": 41, "ch": 9, "topic": "Foreign Currency (IAS 21)", "tag": "FC", "q": "On 28 November Pa er purchased some goods for Krown 220,000. On 17 December Pa er made a payment of Krown 110,000. At 31 December, Pa er’s year end, all of the goods remain in inventory and Krown 110,000 is s ll outstanding. Exchange rates are as follows: 28 November $1 = Krown 5.50 17 December $1 = Krown 5.30 31 December $1 = Krown 5.60 What is the exchange gain or loss to be included in Pa er’s opera ng proﬁt for the current year?", "opts": ["$11,000 gain", "$398 loss", "$11,000 loss", "$398 gain"], "ans": 1, "diff": 3}, {"id": 42, "ch": 9, "topic": "Foreign Currency (IAS 21)", "tag": "FC", "q": "On 1 January 20X6 Dodge took out a loan of Krown 1 million. Dodge’s functional currency is the dollar. The loan is to be repaid in 10 equal instalments of Krown 100,000 on 31 December each year. Exchange rates are as follows: 1 January 20X6 Krown 1 = $2.42 31 December 20X6 Krown 1 = $2.46 What is the carrying amount of the non-current liability in Dodge’s statement of financial position as at 31 December 20X6?", "opts": ["$2,178,000", "$2,214,000", "$1,936,000", "$1,968,000"], "ans": 3, "diff": 3}, {"id": 43, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "Mango sold an item of maturing inventory to a bank on 1 January 20X3 for $500,000. At this date the inventory had cost $200,000 to produce but had a fair value of $900,000, which was expected to increase over the next 3 years. At the end of 3 years, Mango has the op on to repurchase the inventory at $665,500, giving an eﬀec ve interest rate of 10%. What items should be recorded in the statement of proﬁt or loss for the year ended 31 December 20X3?", "opts": ["Revenue $500,000, cost of sales $200,000", "Proﬁt on disposal $300,000", "Deferred income $500,000", "Finance cost $50,000"], "ans": 3, "diff": 2}, {"id": 44, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "Repro has prepared its dra ﬁnancial statements for the year ended 30 September 20X4. It has included the following transac ons in revenue at the amounts stated below. Which of these has been correctly included in revenue according to IFRS 15 Revenue from Contracts with Customers?", "opts": ["Agency sales of $250,000 on which Repro is en tled to a commission of 10%.", "Sale proceeds of $20,000 for motor vehicles which were no longer required by Repro.", "Sales of $150,000 on 30 September 20X4. The amount invoiced to and received from the customer was $180,000, which includes $30,000 for ongoing servicing work to be done by Repro over the next two years.", "Sales of $200,000 on 1 October 20X3 to an established customer who (with the agreement of Repro) will make full payment on 30 September 20X5. Repro has a cost of capital of 10%."], "ans": 2, "diff": 2}, {"id": 45, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "Sawyer entered into a contract to construct an asset for a customer during the year, and iden ﬁed the performance obliga on as one which is sa sﬁed over me. Sawyer recognises progress towards comple on using an input method, based on costs to date compared to total costs. The following informa on is relevant to the contract. $ Contract price 1,000,000 Costs incurred to date 500,000 Estimated cost to complete 300,000 Work invoiced to date 600,000 What is the value of the contract asset to be recorded in Sawyer’s statement of ﬁnancial position?", "opts": ["$25,000", "$100,000", "$375,000", "$625,000"], "ans": 0, "diff": 3}, {"id": 46, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "Hindberg is a car retailer. On 1 April 20X4, Hindberg sold a car to La erly on the following terms: The selling price of the car was $25,300. La erly paid $12,650 (half of the cost) on 1 April 20X4 and will pay the remaining $12,650 on 31 March 20X6 (two years a er the sale). La erly can obtain ﬁnance at 10% per annum. What is the total amount which Hindberg should credit to proﬁt or loss in respect of this transac on in the year ended 31 March 20X5?", "opts": ["$23,105", "$23,000", "$20,909", "$24,150"], "ans": 3, "diff": 3}, {"id": 47, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "Repro, a company which sells photocopying equipment, has prepared its draft financial statements for the year ended 30 September 20X4. It has included the following transactions in revenue at the stated amounts below. Which of these would be included in revenue according to IFRS 15 Revenue from Contracts with Customers?", "opts": ["Agency sales of $250,000 on which Repro is entitled to a commission", "Sale proceeds of $20,000 for motor vehicles no longer required by Repro", "Sales of $150,000 on 30 September 20X4. The amount invoiced to and received from the customer was $180,000, which includes $30,000 for ongoing servicing work to be done by Repro over the next two years", "Sales of $200,000 on 1 October 20X3 to a customer who has stated they hope to be able to pay in full before the end of 20X5."], "ans": 2, "diff": 3}, {"id": 48, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "In accordance with IFRS 15 Revenue from Contracts with Customers, when must the transaction price be adjusted for the time value of money?", "opts": ["Where a deposit is required 12 months before goods are delivered", "Where the entity may ultimately accept an amount lower than that initially promised in the contract", "Where customers are provided with 15-month credit terms", "Where the customer has paid for goods and can decide when they are delivered"], "ans": 2, "diff": 3}, {"id": 49, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "Which of the following is NOT a step in the five-step model set out in IFRS 15 Revenue from Contracts with Customers?", "opts": ["Allocation of the transaction price to the separate performance obligations", "Identification of the performance obligations in the contract", "Recognition of a contract asset or contract liability in the statement of financial position", "Determination of the transaction price"], "ans": 2, "diff": 4}, {"id": 50, "ch": 10, "topic": "Revenue (IFRS 15)", "tag": "REV", "q": "In June 20X5 Edifice Co bought refrigerated components from Colda Co for $40,000, offering it a 10% prompt payment discount. Edifice Co does not have sufficient cold storage space to store the components and so Colda Co has agreed not to deliver them until required. Colda Co stores Edifice Co’s goods separately in its warehouse, and these are available for immediate delivery to Edifice Co when requested. By Colda Co’s year end of 30 June 20X5 it had delivered 20% of the refrigerated components to Edifice Co. As expected, Edifice Co paid Colda Co on 28 June 20X5, taking advantage of the prompt payment discount, What revenue should Colda Co recognise in the year ended 30 June 20X5 in respect of the contract with Edifice Co? A.$7,200 B.$8,000 C.$36,000 D.$40,000 23. On 1 January, Afador Co enters into a contract with Terrier Co for the sale of mining equipment for $350,000. Under the terms of the contract, Afador Co has an option to repurchase the equipment for $385,000 on or before 31 December. Terrier Co pays Afador Co $350,000 on 1 January. What is the correct account for the credit entry in respect of the cash receipt on 1 January?", "opts": ["Deferred income", "Financial liability", "Lease liability", "Revenue"], "ans": 2, "diff": 4}, {"id": 51, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "During the year ended 30 September 20X4 Hyper entered into two lease transactions. On 1 October 20X3, Hyper made a payment of $90,000 being the ﬁrst of ﬁve equal annual payments under a lease for an item of plant. The lease has an implicit interest rate of 10% and the present value of the total lease payments on 1 October 20X3 was $340,000. On 1 January 20X4, Hyper made a payment of $18,000 for a one-year lease of an item of equipment. What amount in total would be charged to Hyper’s statement of proﬁt or loss for the year ended 30 September 20X4 in respect of the above transac ons?", "opts": ["$108,000", "$111,000", "$106,500", "$115,500"], "ans": 2, "diff": 3}, {"id": 52, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Z entered into a ﬁve-year lease agreement on 1 November 20X2, paying $10,975 per annum, commencing on 31 October 20X3. The present value of the lease payments was $45,000 and the interest rate implicit in the lease was 7%. What is the amount to be shown within non-current liabili es at 31 October 20X3?", "opts": ["$26,200", "$28,802", "$37,175", "$36,407"], "ans": 1, "diff": 3}, {"id": 53, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "IFRS 16 Leases permits certain assets to be exempt from the recogni on treatment for right- of- use assets. Which of the following assets leased to an en ty would be permi ed to be exempt?", "opts": ["A used motor vehicle with an original cost of $15,000 and a current fair value of $700, leased for 24 months", "A new motor vehicle with a cost of $15,000, leased for 24 months", "A new motor vehicle with a cost of $15,000, leased for 24 months, to be rented to customers on a daily rental basis", "A new motor vehicle with a cost of $15,000, leased for 12 months"], "ans": 3, "diff": 3}, {"id": 54, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "On 1 January 20X3 Rabbit acquires a new machine with an es mated useful life of 6 years under the following agreement: An ini al payment of $13,760 will be payable immediately 5 further annual payments of $20,000 will be due, commencing 1 January 20X3. The interest rate implicit in the lease is 8% The present value of the lease payments, excluding the ini al payment, is $86,240 What will be recorded in Rabbit’s ﬁnancial statements at 31 December 20X4 in respect of the lease liability? Finance cost Non-current liability Current liability", "opts": ["4,123 35,662 20,000", "5,299 51,539 20,000", "5,312 51,712 20,000", "5,851 43,709 15,281"], "ans": 0, "diff": 3}, {"id": 55, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "On 1 April 20X7 Pigeon entered into a ﬁve-year lease agreement for a machine with an es mated life of 7 years. Which of the following condi ons would require the machine to be depreciated over 7 years?", "opts": ["Pigeon has the op on to extend the lease for two years at a market-rate rental", "Pigeon has the op on to purchase the asset at market value at the end of the lease", "Ownership of the asset passes to Pigeon at the end of the lease period", "Pigeon’s policy for purchased assets is to depreciate over 7 years"], "ans": 2, "diff": 3}, {"id": 56, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "On 1 January 20X4 Badger entered into a lease agreement to lease an item of machinery for 4 years with rentals of $210,000 payable annually in arrears. The asset has a useful life of 5 years and at the end of the lease term legal ownership will pass to Badger. The present value of the lease payments at the incep on of the lease was $635,000 and the interest rate implicit in the lease is 12.2%. For the year ended 31 December 20X4 Badger accounted for this lease by recording the payment of $210,000 as an opera ng expense. This treatment was discovered during 20X5, a er the ﬁnancial statements for 20X4 had been ﬁnalised. In the statement of changes in equity for the year ended 31 December 20X5 what adjustment will be necessary to retained earnings brought forward?", "opts": ["$5,530 credit", "$132,530 credit", "$210,000 debit", "$Nil"], "ans": 0, "diff": 3}, {"id": 57, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "On 1 October 20X3, Fresco acquired an item of plant under a ﬁve-year lease agreement. The agreement had an implicit interest rate of 10% and required annual rentals of $6 million to be paid on 30 September each year for ﬁve years. The present value of the annual rental payments was $23 million. What would be the current lease liability in Fresco’s statement of ﬁnancial posi on as at 30 September 20X4?", "opts": ["$19,300,000", "$4,070,000", "$5,000,000", "$3,850,000"], "ans": 1, "diff": 3}, {"id": 58, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Which of the following would not be included within the ini al cost of a right-of-use asset?", "opts": ["Installa on cost of the asset", "Es mated cost of dismantling the asset at the end of the lease period", "Payments made to the lessor before commencement of the lease", "Total lease rentals payable under the lease agreement"], "ans": 3, "diff": 3}, {"id": 59, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Acor leases a new machine. The interest rate implicit in the lease is 13% per annum. The initial amount recognised for the right-of-use asset is $1,750,000 and for the lease liability $1,230,000. The lease is for four years and Acor is required to make four annual payments of $520,000, with the first payment due on commencement of the lease agreement. Acor’s policy is to depreciate similar machinery over five years on the straight line basis. What is the correct total expense to profit or loss for the first year of the lease?", "opts": ["$509,900", "$529,800", "$535,000", "$597,400"], "ans": 3, "diff": 4}, {"id": 60, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Z entered into a lease agreement on 1 November 20X2. The lease was for ﬁve years, the present value of the lease liability was $45,000 and the interest rate implicit in the lease was 7%. The annual payment was $10,975 in arrears. What is the non-current lease liability as at 31 October 20X3?", "opts": ["$27,212", "$28,802", "$29,350", "$37,175"], "ans": 1, "diff": 4}, {"id": 61, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "During the year ended 30 September 20X4 Hyper entered into two lease contracts: 1) A five-year lease for the use of plant commenced on 1 October 20X3. The lease requires annual lease payments of $90,000 starting on 30 September 20X4. The lease has an implicit interest rate of 10% and the right-of-use asset and the lease liability were both initially measured at $340,000. 2) An eight-month lease for the use of equipment commenced on 1 January 20X4. Hyper paid $18,000 on this date and no further payments were required. What expense should be recognised in the operating category of Hyper’s statement of profit or loss for the year ended 30 September 20X4 in respect of the above transactions?", "opts": ["$68,000", "$86,000", "$102,000", "$120,000"], "ans": 1, "diff": 4}, {"id": 62, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Flotsam Co entered into a three-year lease agreement for an item of plant on 1 April 20X0. The agreement requires annual payments of $150,000 in arrears. The present value of the lease payments at the commencement of the lease, discounted at a rate of 8%, is $386,550. Additionally, Flotsam Co paid directly attributable costs relating to the lease of $7,500 on 1 April 20X0. What amounts should be recognised as expenses in the statement of profit or loss for the year ended 31 March 20X1 in respect of the lease contract? Depreciation Lease interest", "opts": ["$131,350 $31,524", "$128,850 $30,924", "$131,350 $30,924", "$128,850 $31,524"], "ans": 2, "diff": 4}, {"id": 63, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Blue Co entered into a four-year lease agreement on 1 January 20X0. It required payments of $19,000 to be made annually in arrears. The interest rate implicit in the lease is 10% and the present value of the lease payments at the inception of the lease is $60,230. In the year ended 31 December 20X0, the first lease payment was recognised as an expense in the financial statements. What is the effect of the incorrect treatment on Blue Co’s profit for the year ended 31 December 20X0?", "opts": ["Overstated by $2,080", "Understated by $2,080", "Overstated by $3,943", "Understated by $3,943"], "ans": 0, "diff": 4}, {"id": 64, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Jetsam Co entered into a lease for an item of plant on 1 April 20X0 which required payments of $15,000 to be made annually in arrears. The present value of the lease payments was estimated to be $100,650 at the inception of the lease and the rate of interest implicit in the lease was 8%. Both the lease term and the plant’s estimated useful life was ten years. What is the total amount that should be charged to profit or loss in respect of the lease agreement for the year ended 31 December 20X0?", "opts": ["$6,039", "$11,250", "$13,588", "$18,802"], "ans": 2, "diff": 4}, {"id": 65, "ch": 11, "topic": "Leases (IFRS 16)", "tag": "LEAS", "q": "Cornet Co entered into an eight-year lease agreement on 1 July 20X4. The lease requires annual payments of $750,000 in arrears. The present value of the lease payments at 1 July 20X4, discounted at a rate of 6% is $4,657,500. Additionally, Cornet Co paid directly attributable costs of $37,500 on 1 July 20X4. What is the total expense to the statement of profit or loss for the year ended 30 June 20X5?", "opts": ["$279,450", "$586,875", "$866,325", "$1,029,450"], "ans": 2, "diff": 4}, {"id": 66, "ch": 12, "topic": "Financial Assets & Liabilities", "tag": "FAL", "q": "Viking issues $100,000 5% loan notes on 1 January 20X4, incurring issue costs of $3,000. These loan notes are redeemable at a premium, meaning that the eﬀec ve rate of interest is 8% per annum. What is the ﬁnance cost to be shown in the statement of proﬁt or loss for the year ended 31 December 20X5?", "opts": ["$8,240", "$7,981", "$7,760", "$8,000"], "ans": 1, "diff": 3}, {"id": 67, "ch": 12, "topic": "Financial Assets & Liabilities", "tag": "FAL", "q": "An en ty issues 3,000 conver ble bonds at the start of year 1 at par. They have a three-year term and a face value of $1,000 per bond. Interest is payable annually in arrears at 7% per annum. Each bond is conver ble at any me up to maturity into 250 common shares. When the bonds are issued the prevailing market interest rate for similar debt without conversion op ons is 9%. The relevant discount factors are shown below. Discount factors 7% 9% Year 1 0.933 0.914 Year 2 0.871 0.837 Year 3 0.813 0.766 How is this ini ally recorded between the debt and equity elements? Debt element Equity element", "opts": ["$2,988,570 $11,430", "$2,826,570 $173,430", "$528,570 $2,471,430", "$3,000,000 $Nil"], "ans": 1, "diff": 3}, {"id": 68, "ch": 12, "topic": "Financial Assets & Liabilities", "tag": "FAL", "q": "For a debt investment to be held under amor sed cost, it must pass two tests. One of these is the contractual cash ﬂow characteris cs test. What is the other test which must be passed?", "opts": ["The business model test", "The amor sed cost test", "The fair value test", "The purchase agreement test"], "ans": 0, "diff": 3}, {"id": 69, "ch": 13, "topic": "Taxation (IAS 12)", "tag": "TAX", "q": "Tamsin Co’s accoun ng records shown the following: $ Income tax payable for the year 60,000 Over provision in relation to the previous year 4,500 Opening provision for deferred tax 2,600 Closing provision for deferred tax 3,200 What is the income tax expense that will be shown in the statement of proﬁt or loss for the year?", "opts": ["$54,900", "$67,700", "$65,100", "$56,100"], "ans": 3, "diff": 3}, {"id": 70, "ch": 13, "topic": "Taxation (IAS 12)", "tag": "TAX", "q": "DF purchased its only item of plant on 1 October 20X1 for $200,000. DF charges deprecia on on a straight line basis over ﬁve years. Tax deprecia on is allowed as follows: 50% of addi ons to property, plant and equipment in the accoun ng period in which they are recorded; 25% per year of the wri en down value in subsequent accoun ng periods except that in which the asset is disposed of. Income tax on proﬁts is at a rate of 25%. What is the amount for deferred tax in DM’s statement of ﬁnancial posi on as at 30 September 20X3, in accordance with IAS 12 Income Taxes?", "opts": ["$3,750", "$11,250", "$18,750", "$45,000"], "ans": 1, "diff": 3}, {"id": 71, "ch": 13, "topic": "Taxation (IAS 12)", "tag": "TAX", "q": "The following informa on rela ng to taxa on appears in the records of Stapley: $ Balance on income tax account on 1 January 20X2 187,500 Income tax paid in 20X2 in full se lement for the year ended 31 December 20X1 194,300 Es mated income tax for the year ended 31 December 20X2 137,600 What is the current tax liability to be included in Stapley’s statement of ﬁnancial posi on as at 31 December 20X2?", "opts": ["$194,300 B.$144,400 C.$137,600 D.$130,800 9. DZ recognised a tax liability of $290,000 in its ﬁnancial statements for the year ended 30 September 20X5. This was subsequently agreed with and paid to the tax authori es as $280,000 on 1 March 20X6. The directors of DZ es mate that the tax due on the proﬁts for the year to 30 September 20X6 will be $320,000. DZ has no deferred tax liability. What is DZ’s income tax expense in its statement of proﬁt or loss for the year ended 30 September 20X6? A.$310,000 B.$320,000 C.$330,000 D.$600,000 10. At 30 April 20X3 the non-current assets of Shades have a carrying amount of $365,700 and a tax written down value of $220,000. The credit balance brought forward on the deferred tax account at 1 May 20X2 was $33,000. The tax rate is 25%. What is the balance on the deferred tax account at 30 April 20X3? $___________ 11. A company purchased an item of plant for $40,000 on 1 September 20X1. The plant had an estimated life of five years and an estimated residual value of $5,000. The plant is depreciated on a straight-line basis. Local tax law does not allow depreciation as an expense, but a tax allowance of 60% of the cost of the asset can be claimed in the year of purchase and 20% per annum on a reducing balance basis in the following years. The rate of income tax is 30%. What charge or credit for deferred taxation should be recorded in the company’s statement of profit or loss for the year to 31 August 20X2? A. $17,000 charge", "$5,100 charge", "$5,100 credit", "$17,000 credit"], "ans": 2, "diff": 3}, {"id": 72, "ch": 13, "topic": "Taxation (IAS 12)", "tag": "TAX", "q": "A company’s statement of financial position at 31 December 20X4 included land at a cost of $200,000 and a deferred tax liability of $60,000. On 1 March 20X5, the land was professionally valued at $250,000. This valuation was incorporated into the financial statements for the year to 31 December 20X5. No other non- current assets have been revalued. Other taxable temporary differences increased during the year to 31 December 20X5 by $40,000. The relevant rate of tax is 20%. What are the balances at 31 December 20X5 on the revaluation surplus and the deferred tax liability?", "opts": ["Revaluation surplus $50,000: Deferred tax liability $68,000", "Revaluation surplus $50,000: Deferred tax liability $78,000", "Revaluation surplus $40,000: Deferred tax liability $78,000", "Revaluation surplus $40,000: Deferred tax liability $62,000"], "ans": 2, "diff": 4}, {"id": 73, "ch": 14, "topic": "Earnings Per Share", "tag": "EPS", "q": "Isco’s ﬁnancial statements show a proﬁt for the year to 31 December 20X5 of $2 million. On 1 January 20X5 Isco had 4 million shares in issue and made no further issues of shares during the year. At 31 December 20X5 there were 1 million outstanding op ons to buy shares at $3 each. For the year to 31 December 20X5, the average market value of Isco’s shares was $5. What is Isco’s diluted earnings per share for the year ended 31 December 20X5?", "opts": ["50.0¢", "28.6¢", "45.5¢", "43.4¢"], "ans": 2, "diff": 3}, {"id": 74, "ch": 14, "topic": "Earnings Per Share", "tag": "EPS", "q": "On 1 October 20X3, Hoy had $2.5 million of equity shares of 50 cents each in issue. No new shares were issued during the year ended 30 September 20X4, but on that date there were outstanding share op ons to purchase 2 million equity shares at $1.20 each. The average market value of Hoy’s equity shares during the year was $3 per share. Hoy’s proﬁt a er tax for the year ended 30 September 20X4 was $1,550,000. What is Hoy’s diluted earnings per share for the year ended 30 September 20X4?", "opts": ["25.0¢", "31.0¢", "26.7¢", "22.1¢"], "ans": 0, "diff": 3}, {"id": 75, "ch": 14, "topic": "Earnings Per Share", "tag": "EPS", "q": "A company makes a 2-for-3 rights issue at an issue price of $2. The cum-rights price is $4. What is the theore cal ex rights price?", "opts": ["$2.50", "$2.80", "$3.00", "$3.20"], "ans": 3, "diff": 4}, {"id": 76, "ch": 14, "topic": "Earnings Per Share", "tag": "EPS", "q": "The ﬁnancial statements of Epic showed that consolidated retained earnings had increased in the year by $689,424. The following items were presented by Epic in either the statement of proﬁt or loss for the year or in the statement of changes in equity: $ Interest expenses 84,441 Taxa on 227,553 Proﬁt a ributable to non-controlling interests 47,338 Ordinary dividend ($0.10 per share) 65,000 In accordance with IAS 33 Earnings per Share, what is Epic’s basic earnings per share?", "opts": ["$0.10", "$1.13", "$1.16", "$1.23"], "ans": 2, "diff": 4}, {"id": 77, "ch": 15, "topic": "Provisions & Events After Reporting (IAS 37/10)", "tag": "PROV", "q": "Using the requirements set out in IAS 10 Events a er the Repor ng Period, which of the following would be classiﬁed as an adjus ng event a er the repor ng period in ﬁnancial statements ended 31 March 20X4 that were approved by the directors on 31 August 20X4?", "opts": ["A reorganisa on of the enterprise, proposed by a director on 31 January 20X4 and agreed by the Board on 10 July 20X4.", "A strike by the workforce which started on 1 May 20X4 and stopped all produc on for 10 weeks before being se led.", "The receipt of cash from a claim on an insurance policy for damage caused by a ﬁre in a warehouse on 1 January 20X4. The claim was made in January 20X4 and the amount of the claim had not been recognised at 31 March 20X4 as it was uncertain that any money would be paid. The insurance enterprise se led with a payment of $1.5 million on 1 June 20X4.", "The enterprise had made large export sales to the USA during the year. The year-end receivables included $2 million for amounts outstanding that were due to be paid in US dollars between 1 April 20X4 and 1 July 20X4. By the me these amounts were received, the exchange rate had moved in favour of the enterprise."], "ans": 2, "diff": 2}, {"id": 78, "ch": 15, "topic": "Provisions & Events After Reporting (IAS 37/10)", "tag": "PROV", "q": "On 1 October 20X3, Xplorer commenced drilling for oil in an undersea oilﬁeld. The extrac on of oil causes damage to the seabed which has a restora ve cost (ignore discoun ng) of $10,000 per million barrels of oil extracted. Xplorer extracted 250 million barrels of oil in the year ended 30 September 20X4. Xplorer is also required to dismantle the drilling equipment at the end of its ﬁve-year licence. This has an es mated cost of $30 million on 30 September 20X8. Xplorer’s cost of capital is 8% per annum and $1 has a present value of 68 cents in ﬁve years’ me. What is the total provision (extrac on plus dismantling) which Xplorer would report in its statement of ﬁnancial posi on as at 30 September 20X4 in respect of its oil opera ons?", "opts": ["$34,900,000", "$24,532,000", "$22,900,000", "$4,132,000"], "ans": 1, "diff": 2}, {"id": 79, "ch": 15, "topic": "Provisions & Events After Reporting (IAS 37/10)", "tag": "PROV", "q": "On 1 October 20X3, Xplorer commenced drilling for oil from an undersea oilﬁeld. The extrac on of oil causes damage to the seabed which has a restora ve cost (ignore discoun ng) of $10,000 per million barrels of oil extracted. Xplorer extracted 250 million barrels of oil in the year ended 30 September 20X4. Xplorer is also required to dismantle the drilling equipment at the end of its ﬁve-year licence. This has an es mated cost of $30m on 30 September 20X8. Xplorer’s cost of capital is 8% per annum and $1 has a present value of 68 cents in ﬁve years’ me. What total provision (extrac on plus dismantling) should Xplorer report in its statement of ﬁnancial posi on as at 30 September 20X4 for its oil opera ons?", "opts": ["$34.9m", "$24.5m", "$22.9m", "$4.1m"], "ans": 1, "diff": 3}, {"id": 80, "ch": 15, "topic": "Provisions & Events After Reporting (IAS 37/10)", "tag": "PROV", "q": "Flute Co undertakes drilling ac vi es and has a widely publicised environmental policy sta ng that it will incur costs to restore land to its original condi on once drilling ac vi es have been completed Drilling commenced on a par cular piece of land on 1 July 20X8. At this me, Flute Co es mated that it would cost $3m to restore the land when drilling was completed in ﬁve years’ me. Flute Co’s cost of capital is 7% and the appropriate present value factor is 0.713. At what amount will the provision for restora on costs be measured in Flute Co’s statement of ﬁnancial posi on as at 31 December 20X8?", "opts": ["$3.00m", "$2.29m", "$2.21m", "$2.14m"], "ans": 2, "diff": 3}, {"id": 81, "ch": 15, "topic": "Provisions & Events After Reporting (IAS 37/10)", "tag": "PROV", "q": "The ﬁnancial statements of Boo Co for the year ended 31 March 20X4 were approved by the directors on 31 August 20X4. Which of the following would be classiﬁed as an adjus ng event in accordance with IAS 10 Events a er the Repor ng Period?", "opts": ["A reorganisa on of Boo Co proposed by a director on 31 January 20X4 was agreed by the Board on 10 July 20X4", "A strike by the workforce which started on 1 May 20X4 stopped all produc on for 10 weeks before working terms and condi ons were se led", "An insurance claim for damage caused by a ﬁre in a warehouse on 1 January 20X4 for $2.5m was se led with a receipt of $1.5m on 1 June 20X4", "On 3 September 20X4, Boo Co sold some inventory for $100,000 which had a carrying amount at 31 March 20X4 of $122,000"], "ans": 2, "diff": 4}, {"id": 82, "ch": 16, "topic": "Cash Flow Statements (IAS 7)", "tag": "CFS", "q": "The following informa on is available for the property, plant and equipment of Fry as at 30 September: 20X4 20X3 $000 $000 Carrying amounts 23,400 14,400 The following items were recorded during the year ended 30 September 20X4: (i) Deprecia on charge of $2.5 million (ii) An item of plant, with a carrying amount of $3 million, was sold for $1.8 million (iii) A property was revalued upwards by $2 million (iv) Environmental provisions of $4 million rela ng to property, plant and equipment were capitalised during the year What amount would be shown in Fry’s statement of cash ﬂows for purchase of property, plant and equipment for the year ended 30 September 20X4? $_______'000 2. At 1 October 20X4, BK had accrued interest payable of $12,000. During the year ended 30 September 20X5, BK charged ﬁnance costs of $41,000 to its statement of proﬁt or loss, including unwinding a discount rela ng to a provision stated at its present value of $150,000 at 1 October 20X4. The closing balance on accrued interest payable account at 30 September 20X5 was $15,000, and BK has a discount rate of 6%. How much interest paid should BK show on its statement of cash ﬂows for the year ended 30 September 20X5?", "opts": ["$38,000", "$29,000", "$35,000", "$41,000"], "ans": 0, "diff": 3}, {"id": 83, "ch": 16, "topic": "Cash Flow Statements (IAS 7)", "tag": "CFS", "q": "During the year to 31 July 20X7 Smartypants made a proﬁt of $37,500 a er accoun ng for deprecia on of $2,500. During the year non-current assets were purchased for $16,000, receivables increased by $2,000, inventories decreased by $3,600 and trade payables increased by $700. What was the increase in cash and bank balances during the year?", "opts": ["$21,300", "$30,300", "$24,900", "$26,300"], "ans": 3, "diff": 3}, {"id": 84, "ch": 16, "topic": "Cash Flow Statements (IAS 7)", "tag": "CFS", "q": "Iden fy the correct treatment in the calcula on of net cash from opera ng ac vi es under the indirect method. Add to Deduct from operating operating profit profit Decrease in trade receivables Increase in inventories Profit on sale of non-current assets Depreciation 8. Butcher had the following balances in its statement of ﬁnancial posi on as at 30 June 20X0 and 20X1: 20X1 20X0 Share capital $170,000 $150,000 Share premium $105,000 $95,000 10% debentures $170,000 $190,000 How much will appear in the statement of cash ﬂows for the year ended 30 June 20X1 under the heading ‘cash ﬂows from ﬁnancing ac vi es’? $ ,000 9. At 1 January 20X0 Casey had property, plant and equipment with a carrying amount of $180,000. In the year ended 31 December 20X0 Casey disposed of assets with a carrying amount of $60,000 for $50,000. Casey revalued a building from $75,000 to $100,000 and charged deprecia on for the year of $20,000. At the end of the year, the carrying amount of property, plant and equipment was $250,000. How much will be reported in the statement of cash ﬂows for the year ended 31 December 20X0 under the heading ‘cash ﬂows from inves ng ac vi es’?", "opts": ["$75,000 outflow", "$125,000 outflow", "$135,000 outflow", "$50,000 inflow"], "ans": 3, "diff": 3}, {"id": 85, "ch": 16, "topic": "Cash Flow Statements (IAS 7)", "tag": "CFS", "q": "On comparing the components of net assets of Deep on 31 December 20X2 and 31 December 20X1 the following movements were noted: (1) A decrease in the warranty provision of $12,000 due to a change in es mate (2) An increase in property, plant and equipment of $98,000 due to a revalua on in the year Which amounts are included in the reconcilia on of opera ng proﬁt to net cash ﬂow from opera ng ac vi es?", "opts": ["Neither 1 nor 2", "1 only", "2 only", "Both 1 and 2"], "ans": 1, "diff": 4}, {"id": 86, "ch": 17, "topic": "Principles of Consolidation", "tag": "CONS", "q": "Harwich holds 70,000 $1 “B” shares in Sall. These shares carry one vote each. Felixstowe holds 18,000 $1 “A” shares in Sall. These shares carry 10 votes each. The share capital of Sall is made up of the following: $ 100,000 “B” shares of $1 each 100,000 20,000 “A” shares of $1 each 20,000 120,000 Sall is a subsidiary of which of the following repor ng en es?", "opts": ["Both Harwich and Felixstowe", "Harwich only", "Felixstowe only", "Neither Harwich nor Felixstowe"], "ans": 2, "diff": 2}, {"id": 87, "ch": 17, "topic": "Principles of Consolidation", "tag": "CONS", "q": "Sam has share capital of $10,000 split into 2,000 A ordinary shares of $1 each and 8,000 B ordinary shares of $1 each. Each A ordinary share has 10 votes and each B ordinary share has one vote. Both classes of shares have the same rights to dividends and on liquida ons. Tom owns 1,500 A ordinary shares in Sam. Dick owns 6,000 B ordinary shares in Sam. All three companies conduct similar ac vi es and there is no special rela onship between the companies other than that already stated. The shareholdings in Sam are held as long-term investments and are the only shareholdings of Tom and Dick. Which companies must prepare consolidated ﬁnancial statements?", "opts": ["Neither Tom nor Dick", "Tom only", "Dick only", "Both Tom and Dick"], "ans": 1, "diff": 2}, {"id": 88, "ch": 17, "topic": "Principles of Consolidation", "tag": "CONS", "q": "An investor company assesses control to determine whether or not it is the parent of an investee company. According to IFRS 10 Consolidated Financial Statements, which of the following is NOT required to determine whether an investor has control of an investee?", "opts": ["The ability to use its power over the investee to aﬀect the amount of the investor’s returns", "Exposure, or rights, to variable returns from its involvement with the investee", "Acquisi on of 50% or more of the share capital", "Power over the investee"], "ans": 2, "diff": 2}, {"id": 89, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "Tazer acquired Lowdown, an unincorporated en ty, for $2.8 million. A fair value exercise performed on Lowdown’s net assets at the date of purchase showed: $000 Property, plant and equipment 3,000 Identifiable intangible asset 500 Inventory 300 Trade receivables less payables 200 –––––– 4,000 –––––– How would the purchase be reﬂected in the consolidated statement of ﬁnancial position?", "opts": ["Record the net assets at their above values and credit proﬁt or loss with $1.2 million", "Record the net assets at their above values and credit goodwill with $1.2 million", "Ignore the intangible asset ($500,000), recording the remaining net assets at their values shown above and credi ng proﬁt or loss with $700,000", "Record the purchase as a ﬁnancial asset investment at $2.8 million"], "ans": 0, "diff": 4}, {"id": 90, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "Pamela acquired 80% of the share capital of Samantha on 1 January 20X1. Part of the purchase considera on was $200,000 cash to be paid on 1 January 20X4. The applicable cost of capital is 10%. What will the deferred considera on liability be at 31 December 20X2?", "opts": ["$150,262", "$165,288", "$200,000", "$181,818"], "ans": 3, "diff": 4}, {"id": 91, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "Varsity acquired 80,000 ordinary shares in Weston some years ago. Extracts from the statements of financial position of the two companies as at 30 September 20X7 are as follows: Varsity Weston $000 $000 Ordinary shares of $1 each 500 100 Retained earnings 90 40 On acquisition the retained earnings of Weston showed a deficit of $10,000. Goodwill has been impaired by $15,000 since acquisition. The non-controlling interest was measured at fair value on acquisition. What were the consolidated retained earnings of Varsity on 30 September 20X7? A.$102,000 B.$115,000 C.$118,000 D.$125,000 18. HW sold goods to SD, its 100% owned subsidiary on 1 February 20X1. The goods were sold to SD for $48,000. HW made a profit of 33.33% on the original cost of the goods. At the year-end, 30 June 20X1, 40% of the goods had been sold by SD; the remainder was still in SD’s inventory and SD had not paid for any of the goods. Use the amounts below to ensure that the following statement correctly represents the adjustments required in HW group’s consolidated statement of financial position at 30 June 20X1. Reduce inventory and retained earnings by (Select one) $0 $7,200 $9,600 $19,200 $48,000 Reduce payables and receivables by (Select one) $0 $7,200 $9,600 $19,200 $48,000 19. Salt owns 100% of Pepper. During the year Salt sold goods to Pepper for a sales price of $1,044,000, generating a margin of 25%. 40% of these goods had been sold on by Pepper to external parties at the end of the reporting period. What adjustment for unrealised profit should be made when preparing Salt’s consolidated financial statements? (Answer in $ in the Answer box) $________ 20. Identify, by clicking on the relevant box in the table below, whether each of the following statements regarding the preparation of a consolidated statement of financial position is correct. Statement Correct Incorrect All intra-group balances should be eliminated Intra-group profit in year-end inventory should be eliminated Closing inventory held by subsidiaries needs to be included at fair value 21. Maxwell owns all the share capital of Knight. The following information is extracted from the individual company statements of financial position as at 31 December 20X1: Maxwell Knight $ $ Current assets 500,000 200,000 Current liabilities 220,000 90,000 Included in Maxwell’s purchase ledger is a balance in respect of Knight of $20,000. The balance on Maxwell’s account in the sales ledger of Knight is $22,000. The difference between those figures is accounted for by cash in transit. If there are no other intra-group balances, what is the carrying amount of the net current assets in the consolidated statement of financial position of Maxwell?", "opts": ["$368,000", "$370,000", "$388,000", "$390,000"], "ans": 2, "diff": 5}, {"id": 92, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "Bass acquired its 70% holding in Miller many years ago. At 31 December 20X7 Miller had inventory with a carrying amount of $15,000 purchased from Bass at cost plus 25%. What are the effects on non-controlling interest and retained earnings in the consolidated statement of financial position after dealing with the consolidation adjustment required for inventory? (Select your answer using the rectangular buttons) Non-controlling interest Retained earnings", "opts": ["No effect Reduce by $3,000", "No effect Reduce by $3,750", "Reduce by $900 Reduce by $2,100", "Reduce by $1,125 Reduce by $2,625"], "ans": 0, "diff": 5}, {"id": 93, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "A 60% owned subsidiary sold goods to its parent for $150,000 at a mark-up of 25% on cost during the year ended 30 June 20X5. One fifth of these goods remained unsold as at 30 June 20X5. What is the debit adjustment to be made to group retained earnings to reflect the unrealised profit in inventory at 30 June 20X5?", "opts": ["$6,000", "$3,600", "$2,400", "$4,500"], "ans": 1, "diff": 5}, {"id": 94, "ch": 19, "topic": "Consolidated SPL", "tag": "CSPL", "q": "Peter acquires 80% of the share capital of Paul on 1 August 20X6 and is preparing its group ﬁnancial statements for the year ended 31 December 20X6. How will Paul’s results be included in the group statement of proﬁt or loss?", "opts": ["80% of Paul’s revenue and expenses for the year ended 31 December 20X6", "100% of Paul’s revenue and expenses for the year ended 31 December 20X6", "80% of Paul’s revenue and expenses for the period 1 August 20X6 to 31 December 20X6", "100% of Paul’s revenue and expenses for the period ended 1 August 20X6 to 31 December 20X6"], "ans": 3, "diff": 4}, {"id": 95, "ch": 19, "topic": "Consolidated SPL", "tag": "CSPL", "q": "Iden fy whether the following would aﬀect the proﬁt a ributable to the non-controlling interest in the consolidated statement of proﬁt or loss if the non-controlling interest is measured at fair value Affects the Does not affect NCI share of the NCI share profit Goodwill impairment The parent selling inventory to the subsidiary at a profit of $10,000, all of which remains in the subsidiary’s inventory at the year end The subsidiary having an item of plant with a fair value of $500,000 above its carrying amount at acquisition, and a remaining life of 10 years 7. AB has owned 80% of CD for many years. In the current year ended 30 June 20X3, AB has reported total revenues of $5.5 million, and CD of $2.1 million. AB has sold goods to CD during the year with a total value of $1 million, earning a margin of 20%. Half of these goods remain in year-end inventories. What is the consolidated revenue ﬁgure for the AB group for the year ended 30 June 20X3? $ ,000 8. Iden fy which concept each of the following transac ons is applying Single entity Going concern concept concept Removing unrealised profits on group sales Removing intra-group balances 9. Alpha Co acquired 80% of the ordinary share capital of Bravo Co on 1 September 20X4 and 40% of the ordinary share capital of Charlie Co a number of years ago. On 30 November 20X4, Alpha Co sold goods to Bravo Co making a proﬁt of $2,000. Half of these items remained in inventory at the year end. The proﬁt for the year ended 31 December 20X4 for each en ty is: Proﬁt for the year $ Alpha Co 80,200 Bravo Co 51,900 Charlie Co 86,800 What is the amount of proﬁt a ributable to the equity shareholders of Alpha Co in the consolidated statement of proﬁt or loss for the year ended 31 December 20X4? $ __________ 10. On 1 January 20X4, Viagem acquired 80% of the equity share capital of Greca. Extracts of their statements of proﬁt or loss for the year ended 30 September 20X4 are: Viagem Greca $000 $000 Revenue 64,600 38,000 Cost of sales (51,200) (26,000) Sales from Viagem to Greca throughout the year to 30 September 20X4 had consistently been $800,000 per month. Viagem made a mark-up on cost of 25% on these sales. Greca had $1.5 million of these goods in inventory as at 30 September 20X4. What would be the cost of sales in Viagem’s consolidated statement of proﬁt or loss for the year ended 30 September 20X4? $ ,000 11. Iden fy whether the following statements are true or false True False The profit made by a parent on the sale of goods to a subsidiary is only realised when the subsidiary sells the goods to a third party Eliminating intra-group unrealised profits never affects non- controlling interests The profit element of goods supplied by the parent to an associate and held in year-end inventory must be eliminated in full 12. Brim has owned 100% of the issued share capital of Stone for many years. Brim sells goods to Stone at cost plus 20%. The companies’ revenues for the year were: Brim $460,000 Stone $120,000 During the year Brim sold goods to Stone for $60,000, of which $18,000 were s ll held in inventory by Stone at the year end. What is the amount of revenue to appear in the consolidated statement of proﬁt or loss?", "opts": ["$520,000", "$530,000", "$538,000", "$562,000"], "ans": 0, "diff": 4}, {"id": 96, "ch": 20, "topic": "Associates (IAS 28)", "tag": "ASSOC", "q": "Burridge bought 30% of Allen on 1 July 20X4. Allen’s statement of proﬁt or loss for the year shows a proﬁt of $400,000. Allen paid a dividend to Burridge of $50,000 on 1 December 20X4. At the year end, the investment in Allen was judged to have been impaired by $10,000. What will be the share of proﬁt from associate shown in the consolidated statement of proﬁt or loss for the year ended 31 December 20X4?", "opts": ["$57,000", "$50,000", "C$60,000", "$110,000"], "ans": 1, "diff": 3}, {"id": 97, "ch": 20, "topic": "Associates (IAS 28)", "tag": "ASSOC", "q": "Beasant bought 30% of Arnie on 1 January 20X8, when Arnie had share capital of 100,000 $1 shares and $400,000 retained earnings. The considera on comprised one Beasant share for every 3 shares bought in Arnie. At the date of acquisi on, Beasant’s shares had a market value of $4.50 and Arnie’s had a market value of $2. At 31 December 20X8, Arnie’s net assets were $460,000. What is the value of investment in associate shown in the consolidated statement of ﬁnancial posi on as at 31 December 20X8?", "opts": ["$8,000", "$33,000", "$63,000", "$123,000"], "ans": 1, "diff": 3}, {"id": 98, "ch": 20, "topic": "Associates (IAS 28)", "tag": "ASSOC", "q": "Which of the following statements regarding the equity method of accounting are TRUE? (1) Balances between a parent and its associate are eliminated in the consolidated statement of financial position (2) An investor recognises its share of the associate’s profit or loss in consolidated profit or loss", "opts": ["Neither statement", "Statement 1 only", "Statement 2 only", "Both statements"], "ans": 2, "diff": 3}, {"id": 99, "ch": 20, "topic": "Associates (IAS 28)", "tag": "ASSOC", "q": "Inveresk has equity shareholdings in three other companies, as shown below, and has a seat on the board of each: Inveresk Other shareholders Raby 40% No other holdings larger than 10% Another company holds 60% of Seal’s equity and Inveresk is unable to exert Seal 30% significant influence over Seal Two other companies hold respectively 50% and 35% of Toft’s equity, and each has a Toft 15% seat on its board. Inveresk exerts significant influence over Toft Which of the above shareholdings are associates of Inversk?", "opts": ["Raby only", "Raby and Seal only", "Raby and Toft only", "Raby, Seal and Toft"], "ans": 2, "diff": 3}, {"id": 100, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Which of the following statements about a not-for-proﬁt en ty is valid?", "opts": ["There is no requirement to calculate an earnings per share ﬁgure as it is not likely to have shareholders who need to assess its earnings performance.", "The current value of its property is not relevant as it is not a commercial entity.", "Interpreta on of its ﬁnancial performance using ra o analysis is meaningless.", "Its ﬁnancial statements will not be closely scru nised as it does not have investors."], "ans": 0, "diff": 3}, {"id": 101, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Which of the following ra os is likely to be most relevant for a local charity?", "opts": ["Opera ng proﬁt margin", "Current ratio", "Earnings per share", "Return on capital employed"], "ans": 1, "diff": 3}, {"id": 102, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "The following extracts of the ﬁnancial statements of Wiggo have been obtained: Revenue $980,000 Cost of sales ($530,000) Operating expenses ($210,000) Equity $600,000 Loan $300,000 Deferred tax $44,000 Payables $46,000 What is the return on capital employed of Wiggo?", "opts": ["24.2%", "25.4%", "26.7%", "50%"], "ans": 2, "diff": 3}, {"id": 103, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Which of the following is not a valid reason for a decrease in gross proﬁt margin?", "opts": ["A major customer renewed their contract during the year following a compe ve tender process", "New plant and equipment used in the manufacturing process has been purchased in the year, which has increased the deprecia on expense", "Delivery costs to customers have risen following an increase in the rates charged by couriers", "A na onal recession has led to sales prices being cut in response"], "ans": 2, "diff": 3}, {"id": 104, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Iden fy whether the following criteria could be used to assess the performance of a not- for- proﬁt en ty. Could be used Will not be to assess used The return given to investors The success in achieving the organisation’s stated aims How well costs are being managed 20. Which of the following measures is likely to be the least relevant to a property management business which rents out commercial proper es?", "opts": ["Non-current asset turnover", "Return on capital employed", "Average rent earned", "Inventory turnover period"], "ans": 2, "diff": 4}, {"id": 105, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "At 31 March 20X5 Jasim had equity of $200,000 and debt of $100,000. Which of the following transac ons, considered separately, would increase Jasim’s gearing?", "opts": ["During the year a property was revalued upwards by $20,000", "A bonus issue of equity shares of 1 for 4 was made during the year using other components of equity", "A provision for es mated damages was reduced during the year from $21,000 to $15,000 based on the most recent legal advice", "An asset was acquired under a lease with a present value of lease payments of $23,000"], "ans": 3, "diff": 5}, {"id": 106, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Which of the following current year events would explain a fall in an en ty’s opera ng proﬁt margin compared to the previous year?", "opts": ["An increase in gearing leading to higher interest costs", "A reduc on in the allowance for uncollectable receivables", "A decision to value inventory on the average cost basis from the ﬁrst in ﬁrst out (FIFO) basis. Unit prices of inventory had risen during the current year", "A change from the amor sa on of development costs being included in cost of sales to being included in administra ve expenses"], "ans": 2, "diff": 5}, {"id": 107, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Which of the following ra os are likely to DECREASE due to a signiﬁcant revalua on gain on a deprecia ng asset at the start of the year? 1. Return on capital employed (ROCE) 2. Gearing (debt/equity) 3. Opera ng proﬁt margin 4. Net asset turnover", "opts": ["1, 2, 3 and 4", "1, 2 and 3 only", "2, 3 and 4 only", "1 and 4 only"], "ans": 0, "diff": 5}, {"id": 108, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "An en ty that ﬁxes prices by adding 50% to cost actually achieved a mark-up of 45%. Which of the following factors could account for the shor all?", "opts": ["Sales were lower than expected", "Opening inventories had been overstated", "Closing inventories were higher than opening inventories", "Purchases were higher than expected"], "ans": 1, "diff": 5}, {"id": 109, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Which of the following is NOT true in respect of public sector en es?", "opts": ["They exist to provide services", "They are funded by government", "They mostly use cash-based accoun ng", "They have to report in accordance with accoun ng standards"], "ans": 2, "diff": 5}, {"id": 110, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Public sector en es and chari es are expected to deliver value for money (VFM). Which of the following are the components of VFM?", "opts": ["Economy, Environment, Eﬃciency", "Economy, Eﬃciency, Eﬀec veness", "Engagement, Eﬃciency, Environment", "Eﬃciency, Engagement, Eﬀec veness"], "ans": 1, "diff": 5}, {"id": 111, "ch": 22, "topic": "Interpretation of Financial Statements", "tag": "INTERP", "q": "Inventory may be measured on a first in, first out (FIFO) or a weighted average cost (WAC) basis. For property, plant and equipment (PPE) the choice is between the cost and revaluation models. In a period of rising prices, which of the following combinations would lead to higher profitability ratios? Inventory PPE", "opts": ["FIFO Revaluation model", "FIFO Cost model", "WAC Revaluation model", "WAC Cost model"], "ans": 1, "diff": 5}, {"id": 201, "ch": 1, "topic": "Published Financial Statements", "tag": "PFS", "q": "Which of the following is NOT a component of a complete set of financial statements under IFRS 18?", "opts": ["Statement of financial position", "Statement of cash flows", "Director's remuneration report", "Notes to the financial statements"], "ans": 2, "diff": 1}, {"id": 202, "ch": 1, "topic": "Published Financial Statements", "tag": "PFS", "q": "A company changed its accounting policy for measuring inventory from FIFO to weighted average cost. How should this change be accounted for under IAS 8?", "opts": ["Prospectively — adjust current year only", "Retrospectively — restate all prior periods presented", "Prospectively — disclose the change in the notes only", "Retrospectively — adjust opening retained earnings only, no restatement of comparatives"], "ans": 1, "diff": 3}, {"id": 203, "ch": 1, "topic": "Published Financial Statements", "tag": "PFS", "q": "An entity reports revenue of $4.5m and cost of sales of $2.8m. Administrative expenses are $600k and distribution costs are $400k. A gain on disposal of a subsidiary of $200k arose during the year. What is profit before tax?", "opts": ["$900,000", "$700,000", "$1,100,000", "$500,000"], "ans": 0, "diff": 2}, {"id": 204, "ch": 1, "topic": "Published Financial Statements", "tag": "PFS", "q": "Under IAS 8, which of the following would be treated as a change in accounting estimate rather than a change in accounting policy?", "opts": ["Moving from the cost model to the revaluation model for PPE", "Changing the depreciation method from reducing balance to straight-line", "Changing inventory measurement from FIFO to weighted average cost", "Adopting a new revenue recognition policy under IFRS 15"], "ans": 1, "diff": 2}, {"id": 205, "ch": 1, "topic": "Published Financial Statements", "tag": "PFS", "q": "An entity discovers that it understated depreciation by $50,000 in the prior year. The tax rate is 25%. What is the net adjustment to opening retained earnings?", "opts": ["Decrease by $50,000", "Decrease by $37,500", "Increase by $37,500", "No adjustment — treat prospectively"], "ans": 1, "diff": 4}, {"id": 211, "ch": 2, "topic": "Tangible Non-Current Assets (IAS 16/20/23/40)", "tag": "TNA", "q": "Under IAS 16, which of the following costs may be capitalised when constructing an asset for own use?", "opts": ["General administrative overheads", "Opening ceremony costs for the new building", "Professional fees directly attributable to construction", "Abnormal waste of materials during construction"], "ans": 2, "diff": 1}, {"id": 212, "ch": 2, "topic": "Tangible Non-Current Assets (IAS 16/20/23/40)", "tag": "TNA", "q": "An entity revalues a building from a carrying amount of $600,000 to $900,000. The original cost was $800,000 and accumulated depreciation at revaluation date was $200,000. How much is recorded in Other Comprehensive Income?", "opts": ["$300,000", "$100,000", "$200,000", "$0"], "ans": 0, "diff": 3}, {"id": 213, "ch": 2, "topic": "Tangible Non-Current Assets (IAS 16/20/23/40)", "tag": "TNA", "q": "A government grant of $120,000 is received towards the purchase of equipment costing $500,000 with a 5-year useful life. Using the deferred income approach, what is the net income statement credit in year 1?", "opts": ["$24,000", "$120,000", "$0", "$96,000"], "ans": 0, "diff": 3}, {"id": 214, "ch": 2, "topic": "Tangible Non-Current Assets (IAS 16/20/23/40)", "tag": "TNA", "q": "Under IAS 40, which of the following is classified as an investment property?", "opts": ["Property occupied by the entity's own employees", "Property being constructed on behalf of a third party", "Land held for undetermined future use", "Property used as the entity's head office"], "ans": 2, "diff": 2}, {"id": 215, "ch": 2, "topic": "Tangible Non-Current Assets (IAS 16/20/23/40)", "tag": "TNA", "q": "Under IAS 23, borrowing costs must be capitalised as part of the cost of a qualifying asset. Which of the following is a qualifying asset under IAS 23?", "opts": ["Financial assets", "Inventories manufactured in large quantities on a repetitive basis", "A building that takes 18 months to construct", "Assets measured at fair value"], "ans": 2, "diff": 2}, {"id": 216, "ch": 2, "topic": "Tangible Non-Current Assets (IAS 16/20/23/40)", "tag": "TNA", "q": "Equipment was purchased for $200,000 on 1 January 20X1, with a useful life of 10 years and residual value of $20,000. On 1 January 20X4, the residual value is revised to $5,000 with no change to useful life. What is the depreciation charge for 20X4?", "opts": ["$18,000", "$17,000", "$19,571", "$21,000"], "ans": 2, "diff": 4}, {"id": 221, "ch": 4, "topic": "Impairment (IAS 36)", "tag": "IMP", "q": "Under IAS 36, when testing a cash-generating unit for impairment, the recoverable amount is:", "opts": ["The higher of fair value less costs to sell and value in use", "The lower of fair value less costs to sell and value in use", "Fair value less costs to sell", "Value in use"], "ans": 0, "diff": 1}, {"id": 222, "ch": 4, "topic": "Impairment (IAS 36)", "tag": "IMP", "q": "A CGU has the following assets: Goodwill $50,000, Building $200,000, Equipment $80,000. The recoverable amount of the CGU is $270,000. The carrying amount before impairment is $330,000. How is the impairment loss of $60,000 allocated?", "opts": ["Pro-rata across all assets", "First to goodwill, then pro-rata to other assets", "First to the lowest-value asset", "Entirely to goodwill"], "ans": 1, "diff": 3}, {"id": 223, "ch": 4, "topic": "Impairment (IAS 36)", "tag": "IMP", "q": "Under IAS 36, an impairment loss on a previously revalued asset is recognised:", "opts": ["Entirely in profit or loss", "Entirely in other comprehensive income", "First against the revaluation surplus, then in profit or loss", "First in profit or loss, then against the revaluation surplus"], "ans": 2, "diff": 3}, {"id": 231, "ch": 13, "topic": "Taxation (IAS 12)", "tag": "TAX", "q": "Under IAS 12, a deferred tax liability arises when:", "opts": ["The tax base of an asset exceeds its carrying amount", "The carrying amount of an asset exceeds its tax base", "The carrying amount of a liability exceeds its tax base", "A tax loss is available for carry-forward"], "ans": 1, "diff": 2}, {"id": 232, "ch": 13, "topic": "Taxation (IAS 12)", "tag": "TAX", "q": "A company has a property with a carrying amount of $500,000 and a tax base of $350,000. The tax rate is 20%. However, the property has been revalued upward by $80,000. What deferred tax liability should be recognised?", "opts": ["$30,000", "$16,000", "$46,000", "$100,000"], "ans": 0, "diff": 4}, {"id": 233, "ch": 13, "topic": "Taxation (IAS 12)", "tag": "TAX", "q": "An entity has a deferred tax asset arising from a trading loss carry-forward of $400,000. Tax rate is 25%. Under IAS 12, this deferred tax asset should be recognised:", "opts": ["Always, as losses always reverse", "Only to the extent it is probable that future taxable profits will be available", "Never, as losses are not eligible for deferred tax", "Only when the loss has been agreed with the tax authority"], "ans": 1, "diff": 3}, {"id": 241, "ch": 14, "topic": "Earnings Per Share", "tag": "EPS", "q": "An entity has 10 million shares in issue at the start of the year. On 1 July it issued 2 million new shares at full market price. Profit after tax is $3.6 million. What is basic EPS?", "opts": ["30.0 cents", "32.7 cents", "33.0 cents", "36.0 cents"], "ans": 1, "diff": 3}, {"id": 242, "ch": 14, "topic": "Earnings Per Share", "tag": "EPS", "q": "A company issues a 1-for-4 bonus issue during the year. The prior year EPS was reported as 25 cents. What is the restated comparative EPS under IAS 33?", "opts": ["25.0 cents", "31.25 cents", "20.0 cents", "No restatement required"], "ans": 2, "diff": 3}, {"id": 243, "ch": 14, "topic": "Earnings Per Share", "tag": "EPS", "q": "Under IAS 33, diluted EPS is calculated by adjusting for:", "opts": ["Proposed dividends", "Potential ordinary shares that are dilutive", "All outstanding options regardless of whether they are in the money", "Only convertible debt"], "ans": 1, "diff": 2}, {"id": 251, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "Parent acquires 80% of Subsidiary for $600,000. At acquisition date, net assets of Subsidiary = $500,000. NCI is measured at proportionate share. What is goodwill at acquisition?", "opts": ["$100,000", "$200,000", "$150,000", "$500,000"], "ans": 1, "diff": 3}, {"id": 252, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "Which of the following is included in a consolidated statement of financial position?", "opts": ["Investment in subsidiary at cost", "Inter-company balances (receivables and payables)", "Goodwill arising on consolidation", "Dividend received from subsidiary"], "ans": 2, "diff": 2}, {"id": 253, "ch": 18, "topic": "Consolidated SFP", "tag": "CSFP", "q": "At acquisition, Subsidiary had inventory with a fair value $20,000 above carrying amount. By year-end, 75% of this inventory had been sold. What is the post-acquisition adjustment to consolidated retained earnings?", "opts": ["$20,000 decrease", "$15,000 decrease", "$5,000 decrease", "No adjustment needed"], "ans": 1, "diff": 4}, {"id": 261, "ch": 19, "topic": "Consolidated SPL", "tag": "CSPL", "q": "Parent owns 75% of Subsidiary. During the year, Subsidiary sold goods to Parent for $80,000, making a margin of 25%. At year end, $40,000 of these goods remain in Parent's inventory. What is the unrealised profit to be eliminated?", "opts": ["$10,000", "$20,000", "$40,000", "$30,000"], "ans": 0, "diff": 4}, {"id": 262, "ch": 19, "topic": "Consolidated SPL", "tag": "CSPL", "q": "A subsidiary was acquired on 1 October during the financial year ending 31 December. Revenue of the subsidiary for the full year was $600,000. What revenue should be included in the consolidated statement of profit or loss?", "opts": ["$600,000", "$450,000", "$150,000", "$0"], "ans": 2, "diff": 2}, {"id": 263, "ch": 19, "topic": "Consolidated SPL", "tag": "CSPL", "q": "Parent owns 60% of Sub. Sub's profit after tax for the year is $200,000. How is the profit attributable to NCI calculated in the consolidated SPL?", "opts": ["40% × Parent's profit", "40% × Sub's profit after tax", "Sub's profit before tax × 40%", "Sub's profit × 60%"], "ans": 1, "diff": 2}, {"id": 271, "ch": 21, "topic": "Group Disposals", "tag": "GDISP", "q": "A parent sells its entire 80% holding in a subsidiary. The proceeds are $500,000. At disposal date, net assets of the subsidiary are $400,000 and goodwill is $60,000 (not impaired). NCI (proportionate) at disposal = $80,000. What is the gain/loss on disposal?", "opts": ["Gain $100,000", "Loss $40,000", "Gain $40,000", "Loss $20,000"], "ans": 2, "diff": 5}, {"id": 272, "ch": 21, "topic": "Group Disposals", "tag": "GDISP", "q": "A parent reduces its holding in a subsidiary from 80% to 60% without losing control. This is accounted for as:", "opts": ["A disposal of the 20% stake — recognise gain/loss in profit or loss", "An equity transaction — difference recognised in equity", "An acquisition of an additional 60% stake", "No accounting entry required until control is lost"], "ans": 1, "diff": 4}, {"id": 273, "ch": 21, "topic": "Group Disposals", "tag": "GDISP", "q": "When a parent loses control of a subsidiary, the retained investment is remeasured to:", "opts": ["Original cost", "Carrying amount in subsidiary's books", "Fair value at the date control is lost", "Net asset value"], "ans": 2, "diff": 3}, {"id": 281, "ch": 12, "topic": "Financial Assets & Liabilities", "tag": "FAL", "q": "Under IFRS 9, a financial asset is measured at amortised cost when:", "opts": ["It is held for trading purposes", "The business model is to hold to collect contractual cash flows and cash flows are solely payments of principal and interest", "The entity chooses to designate it at FVOCI", "It is an equity instrument"], "ans": 1, "diff": 3}, {"id": 282, "ch": 12, "topic": "Financial Assets & Liabilities", "tag": "FAL", "q": "A 5-year bond with face value $100,000 and coupon rate 6% is issued at a discount for $95,000. The effective interest rate is 7.1%. What is the interest expense for year 1 using the effective interest method?", "opts": ["$6,000", "$6,745", "$7,100", "$5,700"], "ans": 1, "diff": 4}, {"id": 283, "ch": 12, "topic": "Financial Assets & Liabilities", "tag": "FAL", "q": "Equity instruments classified at FVOCI under IFRS 9 — which statement is correct?", "opts": ["Gains/losses are recycled to profit or loss on disposal", "Gains/losses are never recycled to profit or loss", "Dividends are recognised in OCI", "The instrument must be held to maturity"], "ans": 1, "diff": 3}, {"id": 291, "ch": 16, "topic": "Cash Flow Statements (IAS 7)", "tag": "CFS", "q": "Under IAS 7, interest paid by a manufacturing entity is classified as:", "opts": ["Investing activity only", "Either operating or financing activity", "Operating activity only", "Financing activity only"], "ans": 1, "diff": 2}, {"id": 292, "ch": 16, "topic": "Cash Flow Statements (IAS 7)", "tag": "CFS", "q": "An entity's profit before tax is $500,000. Non-cash items include depreciation $80,000 and profit on disposal of PPE $30,000. Working capital: trade receivables increased $40,000, inventory decreased $20,000, trade payables increased $15,000. Interest paid was $25,000, tax paid $100,000. What is net cash from operating activities?", "opts": ["$420,000", "$445,000", "$395,000", "$470,000"], "ans": 0, "diff": 4}, {"id": 293, "ch": 16, "topic": "Cash Flow Statements (IAS 7)", "tag": "CFS", "q": "Under IAS 7, dividends received by a financial institution are classified as:", "opts": ["Investing activities", "Operating activities", "Either operating or investing activities", "Financing activities"], "ans": 1, "diff": 3}];
+
+// ─── TOPICS MAP ───
+const TOPICS = [...new Set(QBANK.map(q=>q.topic))].sort();
+const TAG_OF = {};
+QBANK.forEach(q=>{ TAG_OF[q.topic]=q.tag; });
+
+// Topic → available difficulties (for foolproof difficulty bumping)
+const TOPIC_DIFFS = {};
+TOPICS.forEach(t => {
+  TOPIC_DIFFS[t] = [...new Set(QBANK.filter(q=>q.topic===t).map(q=>q.diff))].sort();
+});
+
+// ─── PERSISTENCE ───
+const LS_KEY    = 'acca_fr_progress_v4';
+const LS_ID_KEY = 'acca_fr_identity_v1';
+const LS_SES_KEY= 'acca_fr_active_session_v1';
+const LS_QUEUE  = 'acca_fr_pending_events_v1';
+
+function loadProgress(){
+  try { const raw = localStorage.getItem(LS_KEY); if(!raw) return defaultProgress(); return JSON.parse(raw); }
+  catch(e){ return defaultProgress(); }
+}
+function defaultProgress(){
+  const tp = {};
+  TOPICS.forEach(t=>{ tp[t]={attempts:0, correct:0, last_diff:1, last_attempted:null}; });
+  return { total_attempts:0, total_correct:0, streak:0, best_streak:0, topic_perf:tp, sessions_completed:0 };
+}
+function saveProgress(p){ try{ localStorage.setItem(LS_KEY, JSON.stringify(p)); } catch(e){} }
+
+let PROG = loadProgress();
+TOPICS.forEach(t=>{ if(!PROG.topic_perf[t]) PROG.topic_perf[t]={attempts:0, correct:0, last_diff:1, last_attempted:null}; });
+
+// ─── IDENTITY ───
+let IDENTITY = null;
+function loadIdentity(){
+  try { const raw = localStorage.getItem(LS_ID_KEY); if(!raw) return null; return JSON.parse(raw); }
+  catch(e){ return null; }
+}
+function saveIdentity(id){ try { localStorage.setItem(LS_ID_KEY, JSON.stringify(id)); } catch(e){} }
+
+function genStudentId(){
+  // Stable ID — survives across sessions on this device.
+  return 'stu_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2,9);
+}
+
+function submitIdentity(){
+  const name  = document.getElementById('id-name').value.trim();
+  const email = document.getElementById('id-email').value.trim();
+  const batch = document.getElementById('id-batch').value.trim();
+  const err = document.getElementById('id-error');
+
+  if(!name || name.length < 2){
+    err.textContent = "Please enter your name.";
+    err.className = 'id-error show';
+    document.getElementById('id-name').classList.add('err');
+    return;
+  }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    err.textContent = "Please enter a valid email.";
+    err.className = 'id-error show';
+    document.getElementById('id-email').classList.add('err');
+    return;
+  }
+
+  IDENTITY = {
+    student_id: genStudentId(),
+    name, email, batch,
+    created_at: new Date().toISOString()
+  };
+  saveIdentity(IDENTITY);
+  err.className = 'id-error';
+
+  // Send a "student_registered" event
+  sendEvent({ event:'student_registered' });
+
+  // Greet on dashboard
+  document.getElementById('dash-greet').textContent = `Welcome, ${name.split(' ')[0]}`;
+  goToDash();
+}
+
+// ─── BACKEND ANALYTICS ───
+// Fire-and-forget POST. If the network fails, queue the event in localStorage
+// and retry on next page load. We can't read responses (no-cors) — that's fine
+// for analytics.
+let SYNC_OK = true;
+
+function setSyncStatus(ok){
+  SYNC_OK = ok;
+  const pill = document.getElementById('sync-pill');
+  const text = document.getElementById('sync-text');
+  if(ok){ pill.className = 'sync-pill sync-on'; text.textContent = 'SYNCED'; }
+  else  { pill.className = 'sync-pill sync-off'; text.textContent = 'OFFLINE'; }
+}
+
+function loadPendingQueue(){
+  try { const raw = localStorage.getItem(LS_QUEUE); if(!raw) return []; return JSON.parse(raw); }
+  catch(e){ return []; }
+}
+function savePendingQueue(q){ try{ localStorage.setItem(LS_QUEUE, JSON.stringify(q)); } catch(e){} }
+
+function postEvent(payload){
+  return new Promise((resolve, reject) => {
+    if(!BACKEND_URL || BACKEND_URL.indexOf('PASTE_YOUR_APPS_SCRIPT') === 0){
+      // Backend not configured yet — silent skip (don't break the UX)
+      resolve({skipped:true}); return;
+    }
+    try {
+      fetch(BACKEND_URL, {
+        method: 'POST',
+        mode: 'no-cors',          // Apps Script web app redirects — no-cors required
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // forces simple request
+        body: JSON.stringify(payload),
+        keepalive: true            // allow send during page unload
+      }).then(()=>resolve({sent:true})).catch(err=>reject(err));
+    } catch(e){ reject(e); }
+  });
+}
+
+function sendEvent(extra){
+  if(!IDENTITY) return; // shouldn't happen but safe
+  const payload = Object.assign({
+    student_id: IDENTITY.student_id,
+    name: IDENTITY.name,
+    email: IDENTITY.email,
+    batch: IDENTITY.batch,
+    subject: SUBJECT,
+    session_id: SESSION ? SESSION.session_id : null,
+    timestamp: new Date().toISOString()
+  }, extra);
+
+  postEvent(payload)
+    .then(()=>setSyncStatus(true))
+    .catch(()=>{
+      // Queue for retry
+      const q = loadPendingQueue();
+      q.push(payload);
+      savePendingQueue(q);
+      setSyncStatus(false);
+    });
+}
+
+function flushPendingQueue(){
+  const q = loadPendingQueue();
+  if(!q.length) return;
+  let ok = 0;
+  const tryNext = (i)=>{
+    if(i >= q.length){
+      // Remove the ones we successfully sent
+      savePendingQueue(q.slice(ok));
+      if(ok > 0) setSyncStatus(true);
+      return;
+    }
+    postEvent(q[i]).then(()=>{ ok++; tryNext(i+1); }).catch(()=>{ tryNext(q.length); /* abort */ });
+  };
+  tryNext(0);
+}
+
+// ─── ADAPTIVE ENGINE ───
+let SESSION = null;
+
+function newSessionId(){
+  return 'ses_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2,7);
+}
+
+function buildAdaptiveQueue(mode='adaptive', topic_filter=null){
+  const tp = PROG.topic_perf;
+  function topicPriority(t){
+    const p = tp[t];
+    if(p.attempts === 0) return 3;
+    return 1 - (p.correct / p.attempts);
+  }
+
+  let pool = [...QBANK];
+  if(mode === 'topic' && topic_filter){
+    pool = pool.filter(q => q.topic === topic_filter);
+  } else if(mode === 'weak_only'){
+    const sorted = TOPICS.filter(t => tp[t].attempts >= 2).sort((a,b)=>topicPriority(b)-topicPriority(a));
+    const weak = sorted.filter(t => topicPriority(t) >= 0.5).slice(0,6);
+    if(weak.length > 0) pool = pool.filter(q => weak.includes(q.topic));
+  }
+  if(pool.length === 0) pool = [...QBANK];
+
+  function allowedDiff(topic){
+    const p = tp[topic];
+    const avail = TOPIC_DIFFS[topic] || [1,2,3];
+    if(p.attempts < 3) return avail.filter(d=>d<=3);
+    const acc = p.correct / p.attempts;
+    if(acc >= 0.8) return avail.filter(d=>d>=2);
+    if(acc >= 0.6) return avail.filter(d=>d<=3);
+    return avail.filter(d=>d<=2).length ? avail.filter(d=>d<=2) : avail; // fallback if topic has no easy
+  }
+
+  let weighted = [];
+  pool.forEach(q=>{
+    const allowed = allowedDiff(q.topic);
+    if(!allowed.includes(q.diff)) return;
+    const priority = topicPriority(q.topic);
+    const weight = mode === 'adaptive' ? Math.ceil(priority * 3) + 1 : 1;
+    for(let i=0; i<weight; i++) weighted.push(q.id);
+  });
+  if(weighted.length === 0) weighted = pool.map(q=>q.id);
+
+  weighted = weighted.sort(()=>Math.random()-.5);
+  const seen = new Set(); const queue = [];
+  for(const id of weighted){
+    if(!seen.has(id)){ seen.add(id); queue.push(id); }
+    if(queue.length >= SESSION_LEN) break;
+  }
+  if(queue.length < Math.min(10, pool.length)){
+    pool.forEach(q=>{ if(!seen.has(q.id)){ queue.push(q.id); seen.add(q.id); } });
+  }
+  return queue.slice(0, SESSION_LEN);
+}
+
+function injectWeaknessQuestions(topic){
+  const tp = PROG.topic_perf[topic];
+  const fail_rate = tp.attempts > 0 ? 1-(tp.correct/tp.attempts) : 0;
+  if(fail_rate < 0.5 || tp.attempts < 2) return;
+  const extra = QBANK
+    .filter(q => q.topic === topic && q.diff <= 3 && !SESSION.answered_this_session.includes(q.id))
+    .sort(()=>Math.random()-.5).slice(0,2).map(q=>q.id);
+  SESSION.queue.splice(SESSION.current_idx+1, 0, ...extra);
+}
+
+// ─── v2 NEW: "5 in a row" auto-advance ───
+function triggerAdaptiveJump(){
+  // Pick a new topic (different from current) at higher difficulty if possible.
+  const cur = current_q;
+  const cur_topic = cur.topic;
+  const cur_diff = cur.diff;
+  const targetDiff = Math.min(cur_diff + 1, 5);
+
+  // Find candidate topics — prefer ones the student hasn't mastered yet, exclude current
+  const tp = PROG.topic_perf;
+  const candidates = TOPICS.filter(t => {
+    if(t === cur_topic) return false;
+    const p = tp[t];
+    if(p.attempts === 0) return true;
+    const acc = p.correct / p.attempts;
+    return acc < 0.85; // unmastered
+  });
+  const candidatePool = candidates.length ? candidates : TOPICS.filter(t=>t!==cur_topic);
+
+  // Find a question at targetDiff (foolproof: cascade down if unavailable)
+  let pickedQ = null;
+  let pickedDiff = targetDiff;
+  const tryDiff = (d) => {
+    const opts = QBANK.filter(q =>
+      candidatePool.includes(q.topic) &&
+      q.diff === d &&
+      !SESSION.answered_this_session.includes(q.id)
+    );
+    return opts.length ? opts[Math.floor(Math.random()*opts.length)] : null;
+  };
+  for(let d = targetDiff; d >= 1; d--){
+    pickedQ = tryDiff(d);
+    if(pickedQ){ pickedDiff = d; break; }
+  }
+  // Last resort: any unattempted question
+  if(!pickedQ){
+    const any = QBANK.filter(q => !SESSION.answered_this_session.includes(q.id));
+    pickedQ = any.length ? any[0] : null;
+  }
+  if(!pickedQ){
+    // Truly exhausted — just continue normal queue
+    return false;
+  }
+
+  // Splice picked question right after current position
+  // Remove the pre-existing queue tail (jump replaces what's next)
+  SESSION.queue.splice(SESSION.current_idx+1, 0, pickedQ.id);
+
+  // Show celebration overlay
+  const diffName = pickedDiff <= 2 ? 'Easy' : pickedDiff <= 3 ? 'Medium' : 'Hard';
+  document.getElementById('jump-headline').textContent = `${JUMP_AT_STREAK} in a Row! 🔥`;
+  document.getElementById('jump-sub').textContent = `You've shown solid command of ${cur_topic} at this level. Switching topic and stepping up difficulty.`;
+  document.getElementById('jump-meta').innerHTML = `
+    Next up: <strong>${pickedQ.topic}</strong> · <strong>${diffName}</strong> difficulty
+  `;
+  const overlay = document.getElementById('jump-overlay');
+  overlay.className = 'jump-overlay show';
+
+  // Log the jump event
+  sendEvent({
+    event: 'adaptive_jump',
+    from_topic: cur_topic,
+    from_diff: cur_diff,
+    to_topic: pickedQ.topic,
+    to_diff: pickedDiff,
+    streak: SESSION.streak
+  });
+
+  setTimeout(()=>{
+    overlay.className = 'jump-overlay';
+    SESSION.streak = 0; // reset streak after jump (so we don't jump every single Q)
+    SESSION.current_idx++;
+    loadQuestion();
+  }, 2000);
+  return true;
+}
+
+// ─── UI HELPERS ───
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function setDiffLabel(diff){
+  const el = document.getElementById('q-diff-label');
+  if(diff<=2){el.textContent='● Easy';el.className='qm-diff diff-easy';}
+  else if(diff<=3){el.textContent='● Medium';el.className='qm-diff diff-med';}
+  else{el.textContent='● Hard';el.className='qm-diff diff-hard';}
+}
+function updateHeaderStats(){
+  document.getElementById('h-attempted').textContent = PROG.total_attempts;
+  const acc = PROG.total_attempts>0 ? Math.round((PROG.total_correct/PROG.total_attempts)*100)+'%' : '—';
+  document.getElementById('h-accuracy').textContent = acc;
+  document.getElementById('h-streak').textContent = PROG.streak + (PROG.streak>0?'🔥':'');
+}
+
+// ─── DASHBOARD ───
+let dash_filter = 'all';
+function renderDash(){
+  updateHeaderStats();
+  const tp = PROG.topic_perf;
+  const acc = PROG.total_attempts>0 ? Math.round((PROG.total_correct/PROG.total_attempts)*100) : 0;
+  const weak = TOPICS.filter(t=>tp[t].attempts>=3 && (tp[t].correct/tp[t].attempts)<0.6).length;
+  const mastered = TOPICS.filter(t=>tp[t].attempts>=5 && (tp[t].correct/tp[t].attempts)>=0.8).length;
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card"><div class="val">${PROG.total_attempts}</div><div class="lbl">Questions Answered</div><div class="sub">146 in bank</div></div>
+    <div class="stat-card"><div class="val">${acc}%</div><div class="lbl">Overall Accuracy</div><div class="sub">${PROG.total_correct} correct</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--red)">${weak}</div><div class="lbl">Weak Topics</div><div class="sub">Need more practice</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--green)">${mastered}</div><div class="lbl">Topics Strong</div><div class="sub">≥80% accuracy</div></div>
+  `;
+  renderTopicGrid();
+}
+function setTopicFilter(f, btn){
+  dash_filter = f;
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderTopicGrid();
+}
+function renderTopicGrid(){
+  const tp = PROG.topic_perf;
+  const grid = document.getElementById('topic-grid');
+  let topics = TOPICS;
+  if(dash_filter==='weak') topics = topics.filter(t=>tp[t].attempts>=3&&(tp[t].correct/tp[t].attempts)<0.6);
+  else if(dash_filter==='good') topics = topics.filter(t=>tp[t].attempts>=3&&(tp[t].correct/tp[t].attempts)>=0.6);
+  else if(dash_filter==='new') topics = topics.filter(t=>tp[t].attempts===0);
+  const count = t => QBANK.filter(q=>q.topic===t).length;
+  grid.innerHTML = topics.map(t=>{
+    const p = tp[t];
+    const acc = p.attempts>0 ? p.correct/p.attempts : null;
+    const pct = acc !== null ? Math.round(acc*100) : 0;
+    const barColor = acc===null ? 'gray' : acc>=0.8 ? 'green' : acc>=0.6 ? 'amber' : 'red';
+    let flag = ''; let cls = '';
+    if(p.attempts>0){
+      if(acc<0.6&&p.attempts>=3){flag='<span class="tc-flag flag-weak">⚠ Needs Work</span>';cls='has-weakness';}
+      else if(acc>=0.8&&p.attempts>=5){flag='<span class="tc-flag flag-good">✓ Strong</span>';cls='doing-well';}
+    } else { flag='<span class="tc-flag flag-new">✦ Not Started</span>'; }
+    return `<div class="topic-card ${cls}" onclick="startQuiz('topic','${t.replace(/'/g,"\\'")}')">
+      <div class="tc-head">
+        <div class="tc-name">${t}</div>
+        <div class="tc-tag">${TAG_OF[t]||''}</div>
+      </div>
+      <div class="tc-bar-wrap"><div class="tc-bar ${barColor}" style="width:${pct}%"></div></div>
+      <div class="tc-stats">
+        <span>${p.attempts} attempted</span>
+        <span><strong>${pct>0?pct+'%':'—'}</strong> correct</span>
+        <span>${count(t)} Q's</span>
+      </div>
+      ${flag}
+    </div>`;
+  }).join('');
+  if(!topics.length) grid.innerHTML = '<p style="color:#6B7280;padding:20px;grid-column:1/-1">No topics match this filter yet.</p>';
+}
+
+// ─── QUIZ ───
+let selected_opt = null;
+let current_q = null;
+let answered = false;
+let question_start_ts = 0;
+let timer_interval = null;
+
+function startQuiz(mode, topic=null){
+  SESSION = {
+    session_id: newSessionId(),
+    started_at: new Date().toISOString(),
+    queue: buildAdaptiveQueue(mode, topic),
+    current_idx: 0,
+    correct: 0,
+    wrong: 0,
+    skipped: 0,
+    streak: 0,
+    mode, topic_filter: topic,
+    answered_this_session: [],   // changed from Set → array for JSON-serialisable session save
+    session_results: [],
+  };
+  saveActiveSession();
+  sendEvent({ event:'session_start', mode, topic_filter: topic });
+
+  document.getElementById('adaptive-badge').className = 'adaptive-badge' + (mode==='adaptive'?' show':'');
+  document.getElementById('ls-correct').textContent = '0';
+  document.getElementById('ls-wrong').textContent = '0';
+  document.getElementById('ls-acc').textContent = '—';
+  document.getElementById('ls-streak').textContent = '0';
+  showScreen('screen-quiz');
+  loadQuestion();
+}
+
+function saveActiveSession(){
+  if(!SESSION) return;
+  try { localStorage.setItem(LS_SES_KEY, JSON.stringify(SESSION)); } catch(e){}
+}
+function clearActiveSession(){
+  try { localStorage.removeItem(LS_SES_KEY); } catch(e){}
+}
+function loadActiveSession(){
+  try { const raw = localStorage.getItem(LS_SES_KEY); if(!raw) return null; return JSON.parse(raw); }
+  catch(e){ return null; }
+}
+
+function loadQuestion(){
+  if(SESSION.current_idx >= SESSION.queue.length){ endSession(); return; }
+  const q_id = SESSION.queue[SESSION.current_idx];
+  current_q = QBANK.find(q=>q.id===q_id);
+  if(!current_q){ SESSION.current_idx++; loadQuestion(); return; }
+  selected_opt = null;
+  answered = false;
+  question_start_ts = Date.now();
+  startTimer();
+
+  const paper = document.getElementById('q-paper');
+  paper.classList.remove('animate'); void paper.offsetWidth; paper.classList.add('animate');
+
+  const total = SESSION.queue.length; const done = SESSION.current_idx;
+  document.getElementById('prog-text').textContent = `Q ${done+1}/${total}`;
+  document.getElementById('prog-bar').style.width = (done/total*100)+'%';
+  document.getElementById('q-topic-label').textContent = current_q.topic;
+  setDiffLabel(current_q.diff);
+  document.getElementById('q-num-badge').textContent = `Question ${done+1}`;
+  document.getElementById('q-text').innerHTML = current_q.q;
+
+  const letters = ['A','B','C','D'];
+  document.getElementById('opts').innerHTML = current_q.opts.map((o,i)=>`
+    <label class="opt-label" id="opt_${i}" onclick="selectOpt(${i})">
+      <div class="opt-radio"><div class="opt-radio-inner"></div></div>
+      <div class="opt-letter">${letters[i]}</div>
+      <div class="opt-text">${o}</div>
+      <span class="opt-icon" id="opt-icon-${i}"></span>
+    </label>
+  `).join('');
+  document.getElementById('feedback-box').className = 'feedback-box';
+
+  const wn = document.getElementById('weak-notice');
+  const tp_data = PROG.topic_perf[current_q.topic];
+  if(tp_data.attempts >= 3 && (tp_data.correct/tp_data.attempts) < 0.5){
+    wn.innerHTML = `⚡ <strong>Weak Area Detected:</strong> You've struggled with <strong>${current_q.topic}</strong>. We're giving you extra practice here.`;
+    wn.className = 'weak-notice show';
+  } else { wn.className = 'weak-notice'; }
+
+  document.getElementById('btn-submit').disabled = true;
+  document.getElementById('btn-submit').style.display = 'inline-block';
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-skip').style.display = 'inline-block';
+}
+
+function startTimer(){
+  if(timer_interval) clearInterval(timer_interval);
+  const el = document.getElementById('q-timer');
+  el.textContent = '0:00';
+  timer_interval = setInterval(()=>{
+    if(answered){ clearInterval(timer_interval); return; }
+    const s = Math.floor((Date.now() - question_start_ts)/1000);
+    const m = Math.floor(s/60); const r = s%60;
+    el.textContent = `${m}:${r<10?'0':''}${r}`;
+  }, 1000);
+}
+
+function selectOpt(i){
+  if(answered) return;
+  selected_opt = i;
+  document.querySelectorAll('.opt-label').forEach((el,j)=>{
+    el.className = 'opt-label' + (j===i?' selected':'');
+  });
+  document.getElementById('btn-submit').disabled = false;
+}
+
+function submitAnswer(){
+  if(selected_opt === null || answered) return;
+  answered = true;
+  if(timer_interval){ clearInterval(timer_interval); }
+
+  const time_seconds = Math.round((Date.now() - question_start_ts)/1000);
+  const correct = (selected_opt === current_q.ans);
+  if(!SESSION.answered_this_session.includes(current_q.id)) SESSION.answered_this_session.push(current_q.id);
+
+  PROG.total_attempts++;
+  PROG.topic_perf[current_q.topic].attempts++;
+  PROG.topic_perf[current_q.topic].last_attempted = new Date().toISOString();
+  PROG.topic_perf[current_q.topic].last_diff = current_q.diff;
+
+  if(correct){
+    PROG.total_correct++;
+    PROG.topic_perf[current_q.topic].correct++;
+    PROG.streak++;
+    SESSION.correct++; SESSION.streak++;
+    if(PROG.streak > PROG.best_streak) PROG.best_streak = PROG.streak;
+  } else {
+    PROG.streak = 0;
+    SESSION.streak = 0;
+    SESSION.wrong++;
+    injectWeaknessQuestions(current_q.topic);
+  }
+  SESSION.session_results.push({topic:current_q.topic, correct, diff:current_q.diff, time_seconds});
+  saveProgress(PROG);
+  saveActiveSession();
+  updateHeaderStats();
+
+  // Send analytics
+  sendEvent({
+    event: 'question_answered',
+    question_id: current_q.id,
+    topic: current_q.topic,
+    tag: current_q.tag,
+    difficulty: current_q.diff,
+    chosen_option: selected_opt,
+    correct_option: current_q.ans,
+    is_correct: correct,
+    time_seconds,
+    session_streak: SESSION.streak,
+    total_streak: PROG.streak
+  });
+
+  document.querySelectorAll('.opt-label').forEach((el,j)=>{
+    if(j === current_q.ans){
+      el.className = 'opt-label correct';
+      document.getElementById('opt-icon-'+j).textContent = '✓';
+    } else if(j === selected_opt && !correct){
+      el.className = 'opt-label wrong';
+      document.getElementById('opt-icon-'+j).textContent = '✗';
+    } else { el.style.opacity = '.5'; }
+  });
+
+  const fb = document.getElementById('feedback-box');
+  const letters = ['A','B','C','D'];
+  if(correct){
+    fb.className = 'feedback-box correct-fb show';
+    document.getElementById('fb-icon').textContent = '✓';
+    document.getElementById('fb-title').innerHTML = '<span class="fb-correct-title">Correct!</span>';
+    document.getElementById('fb-text').textContent = 'Well done. ' + getExplanation(current_q);
+    document.getElementById('fb-answer').textContent = '';
+    document.getElementById('q-paper').classList.add('correct-pop');
+  } else {
+    fb.className = 'feedback-box wrong-fb show';
+    document.getElementById('fb-icon').textContent = '✗';
+    document.getElementById('fb-title').innerHTML = '<span class="fb-wrong-title">Incorrect</span>';
+    document.getElementById('fb-text').textContent = getExplanation(current_q);
+    document.getElementById('fb-answer').textContent = `Correct answer: ${letters[current_q.ans]} — ${current_q.opts[current_q.ans]}`;
+  }
+
+  const total_this = SESSION.correct + SESSION.wrong;
+  document.getElementById('ls-correct').textContent = SESSION.correct;
+  document.getElementById('ls-wrong').textContent = SESSION.wrong;
+  document.getElementById('ls-acc').textContent = total_this>0 ? Math.round((SESSION.correct/total_this)*100)+'%' : '—';
+  document.getElementById('ls-streak').textContent = SESSION.streak + (SESSION.streak>=3?'🔥':'');
+
+  if(SESSION.streak>=3 && SESSION.streak < JUMP_AT_STREAK){
+    const sp = document.getElementById('streak-pill');
+    sp.textContent = `🔥 ${SESSION.streak} in a row!`;
+    sp.style.display='flex';
+    setTimeout(()=>{sp.style.display='none';},2500);
+  }
+
+  document.getElementById('btn-submit').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'inline-block';
+  document.getElementById('btn-skip').style.display = 'none';
+}
+
+function getExplanation(q){
+  const expls = {
+    "Regulatory Framework & Conceptual Framework": "The IASB Conceptual Framework underpins all IFRS standards. Focus on the qualitative characteristics and elements of financial statements.",
+    "Intangible Assets (IAS 38)": "Under IAS 38, only development costs that meet all 6 PIRATE criteria can be capitalised. Research costs are always expensed.",
+    "Tangible Non-Current Assets (IAS 16/20/23/40)": "IAS 16 requires only directly attributable costs to be capitalised. IAS 23 requires capitalisation of borrowing costs for qualifying assets.",
+    "Impairment (IAS 36)": "Impairment losses are allocated: first to goodwill in a CGU, then pro-rata to other assets based on carrying amount.",
+    "NCA Held for Sale (IFRS 5)": "Assets must be available for immediate sale in current condition and the sale must be highly probable within 12 months.",
+    "Revenue (IFRS 15)": "Apply the 5-step model: identify contract → identify obligations → determine transaction price → allocate → recognise.",
+    "Leases (IFRS 16)": "Lessees recognise a right-of-use asset and lease liability for all leases. Short-term and low-value exemptions apply.",
+    "Financial Assets & Liabilities": "IFRS 9 classifies financial assets based on business model and cash flow characteristics test.",
+    "Taxation (IAS 12)": "Deferred tax arises from temporary differences between carrying amount and tax base. Deferred tax liability when carrying amount > tax base.",
+    "Earnings Per Share": "Basic EPS uses weighted average shares. Diluted EPS includes potential ordinary shares that are dilutive.",
+    "Provisions & Events After Reporting (IAS 37/10)": "Provide when: present obligation, probable outflow, reliable estimate. Adjusting events affect current period; non-adjusting events are disclosed.",
+    "Cash Flow Statements (IAS 7)": "Operating activities can use direct or indirect method. Interest and dividends may be classified in different categories.",
+    "Foreign Currency (IAS 21)": "Monetary items retranslate at closing rate; non-monetary at historical rate. Exchange differences on monetary items go to P&L.",
+    "Consolidated SFP": "Goodwill = Consideration + NCI − Net assets at acquisition. Intragroup balances are eliminated.",
+    "Consolidated SPL": "Include subsidiary results from acquisition date only. Eliminate intragroup transactions including unrealised profits.",
+    "Associates (IAS 28)": "Equity method: initial cost + share of post-acquisition profits − dividends received.",
+    "Group Disposals": "Loss of control: derecognise assets/liabilities, recognise fair value of retained interest, calculate gain/loss.",
+    "Interpretation of Financial Statements": "Analyse ratios in context — trends and sector comparisons matter more than absolute numbers.",
+    "Published Financial Statements": "IAS 8 requires retrospective application for policy changes, but prospective treatment for estimate changes.",
+    "Principles of Consolidation": "Control = power + variable returns + ability to use power to affect returns. Full consolidation from the date control is gained.",
+    "Other Standards": "Apply the specific criteria of each standard carefully — particularly IAS 36, IAS 37, and IFRS 5.",
+  };
+  return expls[q.topic] || "Review this topic in your ACCA FR study material for a deeper explanation.";
+}
+
+function nextQuestion(){
+  // v2: check streak BEFORE advancing — trigger jump if hit
+  if(SESSION.streak >= JUMP_AT_STREAK){
+    const jumped = triggerAdaptiveJump();
+    if(jumped) return; // overlay handles loadQuestion after delay
+  }
+  SESSION.current_idx++;
+  saveActiveSession();
+  if(SESSION.current_idx >= SESSION.queue.length){ endSession(); }
+  else { loadQuestion(); }
+}
+function skipQuestion(){
+  sendEvent({
+    event: 'question_skipped',
+    question_id: current_q.id,
+    topic: current_q.topic,
+    difficulty: current_q.diff,
+    time_seconds: Math.round((Date.now() - question_start_ts)/1000)
+  });
+  if(!SESSION.answered_this_session.includes(current_q.id)) SESSION.answered_this_session.push(current_q.id);
+  SESSION.skipped++;
+  SESSION.current_idx++;
+  saveActiveSession();
+  if(SESSION.current_idx >= SESSION.queue.length){ endSession(); }
+  else { loadQuestion(); }
+}
+
+function endSession(){
+  if(timer_interval) clearInterval(timer_interval);
+  const sr = SESSION.session_results;
+  const total = sr.length;
+  const correct = sr.filter(r=>r.correct).length;
+  const total_time = sr.reduce((s,r)=>s+(r.time_seconds||0), 0);
+
+  // Topic-wise breakdown for the session summary
+  const by_topic = {};
+  sr.forEach(r=>{
+    if(!by_topic[r.topic]) by_topic[r.topic]={c:0,t:0,time:0};
+    by_topic[r.topic].t++; by_topic[r.topic].time += (r.time_seconds||0);
+    if(r.correct) by_topic[r.topic].c++;
+  });
+  const topic_breakdown = Object.entries(by_topic).map(([t,s])=>({
+    topic:t, correct:s.c, attempted:s.t, accuracy_pct:Math.round(s.c/s.t*100), total_time_seconds:s.time
+  }));
+
+  PROG.sessions_completed = (PROG.sessions_completed || 0) + 1;
+  saveProgress(PROG);
+
+  sendEvent({
+    event: 'session_end',
+    mode: SESSION.mode,
+    topic_filter: SESSION.topic_filter,
+    questions_attempted: total,
+    questions_correct: correct,
+    accuracy_pct: total > 0 ? Math.round(correct/total*100) : 0,
+    total_time_seconds: total_time,
+    best_streak: SESSION.streak,
+    topic_breakdown
+  });
+
+  clearActiveSession();
+  renderResults();
+  showScreen('screen-results');
+}
+
+// ─── RESULTS ───
+function renderResults(){
+  const sr = SESSION.session_results;
+  const total = sr.length;
+  const correct = sr.filter(r=>r.correct).length;
+  const pct = total>0 ? Math.round((correct/total)*100) : 0;
+  let grade, gradeClass, title, sub;
+  if(pct>=80){grade='A';gradeClass='grade-a';title='Excellent Work!';sub='You\'re demonstrating solid FR knowledge.';}
+  else if(pct>=65){grade='B';gradeClass='grade-b';title='Good Performance';sub='Above the ACCA passing threshold. Keep building on this.';}
+  else if(pct>=50){grade='C';gradeClass='grade-c';title='Passing — But Room to Grow';sub='Focus on your weak topics before the exam.';}
+  else{grade='F';gradeClass='grade-f';title='Needs More Practice';sub='Use the adaptive mode to drill your weak areas.';}
+  document.getElementById('r-grade').className = 'results-grade '+gradeClass;
+  document.getElementById('r-grade').textContent = grade;
+  document.getElementById('r-title').textContent = title;
+  document.getElementById('r-sub').textContent = sub;
+
+  const total_time = sr.reduce((s,r)=>s+(r.time_seconds||0), 0);
+  const time_label = total_time >= 60 ? Math.round(total_time/60)+'m' : total_time+'s';
+  document.getElementById('r-stats').innerHTML = `
+    <div class="rs"><div class="rs-val">${pct}%</div><div class="rs-lbl">Accuracy</div></div>
+    <div class="rs"><div class="rs-val">${correct}/${total}</div><div class="rs-lbl">Score</div></div>
+    <div class="rs"><div class="rs-val">${time_label}</div><div class="rs-lbl">Time</div></div>
+  `;
+
+  const by_topic = {};
+  sr.forEach(r=>{ if(!by_topic[r.topic]) by_topic[r.topic]={c:0,t:0}; by_topic[r.topic].t++; if(r.correct) by_topic[r.topic].c++; });
+  const rows = Object.entries(by_topic).sort((a,b)=>(a[1].c/a[1].t)-(b[1].c/b[1].t));
+  document.getElementById('r-breakdown').innerHTML = rows.map(([t,s])=>{
+    const p=Math.round((s.c/s.t)*100);
+    const color=p>=80?'var(--green)':p>=60?'#D97706':'var(--red)';
+    const flag=p<60?`<span class="tb-flag" style="background:#FEE2E2;color:var(--red)">Weak</span>`:p>=80?`<span class="tb-flag" style="background:#D1FAE5;color:var(--green)">Strong</span>`:'';
+    return `<div class="tb-row">
+      <div class="tb-name">${t}</div>
+      <div class="tb-bar-wrap"><div class="tb-bar" style="width:${p}%;background:${color}"></div></div>
+      <div class="tb-score">${s.c}/${s.t}</div>
+      ${flag}
+    </div>`;
+  }).join('');
+  const weak = rows.filter(([t,s])=>s.c/s.t<0.6&&s.t>=2).map(([t])=>t);
+  const wb = document.getElementById('r-weak-box');
+  if(weak.length>0){
+    wb.style.display='block';
+    document.getElementById('r-weak-list').innerHTML = weak.map(t=>`<div class="wt-chip" onclick="startQuiz('topic','${t.replace(/'/g,"\\'")}')">${t}</div>`).join('');
+  } else { wb.style.display='none'; }
+}
+
+function goToDash(){ renderDash(); showScreen('screen-dash'); }
+function showResetConfirm(){
+  if(confirm('Reset all your local progress? Your past data on the JK Shah server is kept.')){
+    localStorage.removeItem(LS_KEY);
+    localStorage.removeItem(LS_SES_KEY);
+    PROG = defaultProgress();
+    renderDash();
+  }
+}
+
+// ─── INIT ───
+(function init(){
+  IDENTITY = loadIdentity();
+  if(!IDENTITY){
+    // First-time visit → identity screen
+    showScreen('screen-identity');
+    return;
+  }
+  // Returning user: prefill greeting + go to dashboard
+  document.getElementById('dash-greet').textContent = `Welcome back, ${IDENTITY.name.split(' ')[0]}`;
+
+  // Resume session if there's an active one
+  const saved = loadActiveSession();
+  if(saved && saved.current_idx < saved.queue.length){
+    SESSION = saved;
+    showScreen('screen-quiz');
+    loadQuestion();
+  } else {
+    goToDash();
+  }
+  // Flush any pending events from previous offline period
+  flushPendingQueue();
+})();
+
+// Send session_end on tab close if a session is mid-flight
+window.addEventListener('beforeunload', ()=>{
+  if(SESSION && SESSION.current_idx < SESSION.queue.length){
+    sendEvent({ event:'session_abandoned',
+      questions_attempted: SESSION.correct + SESSION.wrong,
+      questions_correct: SESSION.correct });
+  }
+});
+</script>
+</body></html>
